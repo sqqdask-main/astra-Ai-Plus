@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,13 +10,12 @@
 :root {
   --bg:#090b10;
   --panel:#11151e;
-  --panel2:#171c27;
-  --border:#252c39;
+  --panel2:#191f2b;
+  --border:#293142;
   --text:#f4f5f8;
   --muted:#929baa;
-  --accent:#8b7cff;
-  --accent2:#6255d9;
-  --danger:#e45e69;
+  --accent:#7868ed;
+  --danger:#d94e5d;
 }
 * {box-sizing:border-box}
 body {
@@ -24,11 +23,15 @@ body {
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  min-height:100vh;
 }
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 .hidden {display:none!important}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
 
 /* AUTH */
 .auth-screen {
@@ -47,7 +50,7 @@ button {cursor:pointer}
   border-radius:20px;
 }
 .logo {
-  font-size:28px;
+  font-size:29px;
   font-weight:800;
   text-align:center;
   margin-bottom:8px;
@@ -75,7 +78,7 @@ button {cursor:pointer}
   padding:13px;
   border:0;
   border-radius:10px;
-  background:var(--accent2);
+  background:var(--accent);
   color:white;
   font-weight:bold;
   margin-top:12px;
@@ -88,8 +91,9 @@ button {cursor:pointer}
 }
 .switch-auth button {
   background:none;
-  color:var(--accent);
+  color:#a99fff;
   border:0;
+  padding:5px;
 }
 
 /* APP */
@@ -125,7 +129,7 @@ button {cursor:pointer}
 .new-chat {
   width:100%;
   padding:12px;
-  background:var(--accent2);
+  background:var(--accent);
   color:white;
   border:0;
   border-radius:10px;
@@ -136,13 +140,10 @@ button {cursor:pointer}
   font-size:12px;
   margin:10px 4px;
 }
-.modes {
-  display:grid;
-  gap:5px;
-}
+.modes {display:grid;gap:5px}
 .mode-btn {
   border:0;
-  text-align:right;
+  text-align:left;
   padding:11px;
   color:var(--muted);
   background:transparent;
@@ -166,7 +167,7 @@ button {cursor:pointer}
 .history-open {
   flex:1;
   min-width:0;
-  text-align:right;
+  text-align:left;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
@@ -198,7 +199,7 @@ button {cursor:pointer}
   border:0;
   background:transparent;
   color:var(--text);
-  text-align:right;
+  text-align:left;
   border-radius:8px;
 }
 .bottom-btn:hover {background:var(--panel2)}
@@ -221,15 +222,11 @@ button {cursor:pointer}
   border-bottom:1px solid var(--border);
 }
 .topbar-title {font-weight:bold}
-.status {
-  color:#70d6a0;
-  font-size:12px;
-}
+.status {color:#70d6a0;font-size:12px}
 .messages {
   flex:1;
   overflow-y:auto;
   padding:25px 15px;
-  scroll-behavior:smooth;
 }
 .welcome {
   max-width:650px;
@@ -256,7 +253,7 @@ button {cursor:pointer}
   font-size:13px;
   font-weight:bold;
 }
-.message.user .avatar {background:var(--accent2)}
+.message.user .avatar {background:var(--accent)}
 .message-content {
   min-width:0;
   flex:1;
@@ -271,11 +268,8 @@ button {cursor:pointer}
   border-radius:12px;
 }
 .message-content p {margin:0 0 10px}
-.message-content strong {color:white}
-.message-content a {color:var(--accent)}
-.message-content ul {padding-right:22px}
 
-/* CODE CARDS */
+/* CODE */
 .code-card {
   border:1px solid #30394a;
   background:#0c1018;
@@ -308,7 +302,6 @@ button {cursor:pointer}
   border-radius:7px;
   font-size:11px;
 }
-.code-action:hover {background:#343e53}
 .code-scroll {
   max-height:175px;
   overflow:auto;
@@ -321,12 +314,6 @@ button {cursor:pointer}
   font-size:12px;
   line-height:1.65;
   color:#dce4f5;
-}
-.code-card-footer {
-  padding:6px 10px;
-  color:#778397;
-  font-size:10px;
-  border-top:1px solid #252d3c;
 }
 
 /* THINKING */
@@ -344,7 +331,6 @@ button {cursor:pointer}
 /* COMPOSER */
 .composer-wrap {
   padding:12px 15px 18px;
-  background:linear-gradient(transparent,var(--bg) 20%);
 }
 .composer {
   max-width:850px;
@@ -358,13 +344,12 @@ button {cursor:pointer}
   width:100%;
   min-height:48px;
   max-height:170px;
-  resize:none;
+  resize:vertical;
   color:var(--text);
   background:transparent;
   border:0;
   outline:0;
   padding:8px;
-  line-height:1.5;
 }
 .composer-bottom {
   display:flex;
@@ -381,14 +366,14 @@ button {cursor:pointer}
   max-width:170px;
 }
 .send-btn {
-  background:var(--accent2);
+  background:var(--accent);
   color:white;
   border:0;
   border-radius:9px;
   padding:10px 18px;
   font-weight:bold;
 }
-.send-btn.stop {background:#a83f4a}
+.send-btn.stop {background:var(--danger)}
 .disclaimer {
   text-align:center;
   color:#687385;
@@ -425,14 +410,10 @@ button {cursor:pointer}
   margin-top:14px;
 }
 .modal textarea {min-height:85px;resize:vertical}
-.modal-actions {
-  display:flex;
-  gap:8px;
-  margin-top:18px;
-}
+.modal-actions {display:flex;gap:8px;margin-top:18px}
 .modal-actions button {flex:1}
 
-/* FULL CODE PREVIEW */
+/* PREVIEW */
 .code-preview {
   position:fixed;
   inset:0;
@@ -463,8 +444,6 @@ button {cursor:pointer}
   padding:12px;
   background:#171d29;
 }
-.code-preview-header {border-bottom:1px solid #30394a}
-.code-preview-footer {border-top:1px solid #30394a}
 .code-preview-content {
   flex:1;
   overflow:auto;
@@ -489,23 +468,20 @@ button {cursor:pointer}
   font-size:13px;
 }
 
-/* MOBILE */
 @media(max-width:700px) {
   .sidebar {
     position:fixed;
     z-index:10;
     top:0;
     bottom:0;
-    right:0;
+    left:0;
     width:280px;
-    transform:translateX(100%);
+    transform:translateX(-100%);
     transition:.2s;
     box-shadow:0 0 30px #0008;
   }
   .sidebar.open {transform:translateX(0)}
-  .topbar {padding:0 12px}
   .messages {padding:18px 10px}
-  .welcome {margin-top:10vh}
   .welcome h1 {font-size:27px}
   .message {gap:8px}
   .avatar {width:30px;height:30px}
@@ -516,44 +492,64 @@ button {cursor:pointer}
 
 <body>
 
-<!-- LOGIN -->
+<!-- AUTH -->
 <section id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="logo">ASTRA <span>AI +</span></div>
     <div class="subtitle">Your intelligent assistant</div>
 
     <div id="loginForm">
-      <input id="loginUsername" class="field" placeholder="Username" autocomplete="username">
-      <input id="loginCode" class="field" placeholder="4-character Key-code" maxlength="4" type="password">
-      <button class="primary-btn" onclick="login()">Login</button>
+      <input id="loginUsername" class="field"
+        placeholder="Username" autocomplete="username">
+
+      <input id="loginCode" class="field"
+        placeholder="4-character Key-code"
+        maxlength="4" type="password">
+
+      <button type="button" class="primary-btn" id="loginButton">
+        Login
+      </button>
+
       <div class="switch-auth">
         Don't have an account?
-        <button onclick="showRegister()">Create Account</button>
+        <button type="button" id="showRegisterButton">
+          Create Account
+        </button>
       </div>
     </div>
 
     <div id="registerForm" class="hidden">
-      <input id="registerUsername" class="field" placeholder="Choose Username" autocomplete="username">
-      <input id="registerCode" class="field" placeholder="4-character Key-code" maxlength="4" type="password">
-      <button class="primary-btn" onclick="createAccount()">Create Account</button>
+      <input id="registerUsername" class="field"
+        placeholder="Choose Username" autocomplete="username">
+
+      <input id="registerCode" class="field"
+        placeholder="4-character Key-code"
+        maxlength="4" type="password">
+
+      <button type="button" class="primary-btn" id="registerButton">
+        Create Account
+      </button>
+
       <div class="switch-auth">
         Already have an account?
-        <button onclick="showLogin()">Login</button>
+        <button type="button" id="showLoginButton">
+          Login
+        </button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- APPLICATION -->
+<!-- APP -->
 <div id="app" class="app hidden">
 
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-top">
       <div class="sidebar-logo">ASTRA <span>AI +</span></div>
-      <button class="icon-btn" onclick="toggleSidebar()">✕</button>
+      <button class="icon-btn" id="closeSidebarButton">✕</button>
     </div>
 
-    <button class="new-chat" onclick="newChat()">＋ New Chat</button>
+    <button class="new-chat" id="newChatButton">＋ New Chat</button>
 
     <div class="section-label">MODES</div>
     <div class="modes" id="modeList"></div>
@@ -563,14 +559,14 @@ button {cursor:pointer}
 
     <div class="sidebar-bottom">
       <div id="accountName" class="account-name"></div>
-      <button class="bottom-btn" onclick="openSettings()">⚙ Settings</button>
-      <button class="bottom-btn" onclick="logout()">↪ Logout</button>
+      <button class="bottom-btn" id="settingsButton">⚙ Settings</button>
+      <button class="bottom-btn" id="logoutButton">↪ Logout</button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <button class="icon-btn" onclick="toggleSidebar()">☰</button>
+      <button class="icon-btn" id="openSidebarButton">☰</button>
       <div id="topbarTitle" class="topbar-title">Ask AI</div>
       <div class="status">● Ready</div>
     </header>
@@ -579,51 +575,62 @@ button {cursor:pointer}
 
     <div class="composer-wrap">
       <div class="composer">
-        <textarea id="userInput" placeholder="Message Astra AI..." rows="2"></textarea>
+        <textarea id="userInput"
+          placeholder="Message Astra AI..." rows="2"></textarea>
+
         <div class="composer-bottom">
-          <select id="modeSelect" class="mode-select" onchange="setMode(this.value)"></select>
-          <button id="sendButton" class="send-btn" onclick="handleSend()">Send ↑</button>
+          <select id="modeSelect" class="mode-select"></select>
+          <button id="sendButton" class="send-btn">Send ↑</button>
         </div>
       </div>
-      <div class="disclaimer">Astra AI + can make mistakes. Check important information.</div>
+      <div class="disclaimer">
+        Astra AI + can make mistakes. Check important information.
+      </div>
     </div>
   </main>
 </div>
 
-<!-- SETTINGS MODAL -->
+<!-- SETTINGS -->
 <div id="settingsOverlay" class="overlay hidden">
   <div class="modal">
     <h2>Settings</h2>
 
     <label>Gemini API Key</label>
-    <input id="settingApiKey" class="field" type="password" placeholder="Enter your API key">
+    <input id="settingApiKey" class="field"
+      type="password" placeholder="Enter your API key">
 
     <label>Model Name</label>
-    <input id="settingModel" class="field" placeholder="gemini-3.5-flash-lite">
+    <input id="settingModel" class="field"
+      placeholder="gemini-3.5-flash-lite">
 
     <label>Custom Ask / Memory Instructions</label>
-    <textarea id="settingMemory" class="field" placeholder="Instructions you want Astra to follow..."></textarea>
+    <textarea id="settingMemory" class="field"
+      placeholder="Instructions you want Astra to follow..."></textarea>
 
     <div class="modal-actions">
-      <button class="primary-btn" onclick="saveSettings()">Save Settings</button>
-      <button class="icon-btn" onclick="closeSettings()">Cancel</button>
+      <button class="primary-btn" id="saveSettingsButton">
+        Save Settings
+      </button>
+      <button class="icon-btn" id="cancelSettingsButton">
+        Cancel
+      </button>
     </div>
   </div>
 </div>
 
-<!-- FULL CODE PREVIEW -->
+<!-- CODE PREVIEW -->
 <div id="codePreview" class="code-preview hidden">
   <div class="code-preview-panel">
     <div class="code-preview-header">
       <strong id="previewLanguage">Code Preview</strong>
-      <button class="code-action" onclick="closeCodePreview()">✕ Close</button>
+      <button class="code-action" id="closePreviewTop">✕ Close</button>
     </div>
     <div class="code-preview-content">
       <pre><code id="previewCode"></code></pre>
     </div>
     <div class="code-preview-footer">
-      <button class="code-action" onclick="copyPreviewCode()">Copy Code</button>
-      <button class="code-action" onclick="closeCodePreview()">Close Preview</button>
+      <button class="code-action" id="copyPreviewButton">Copy Code</button>
+      <button class="code-action" id="closePreviewBottom">Close Preview</button>
     </div>
   </div>
 </div>
@@ -633,10 +640,7 @@ button {cursor:pointer}
 <script>
 "use strict";
 
-/* ==============================
-   CONFIGURATION
-============================== */
-
+/* CONFIG */
 const DB_KEY = "ASTRA_V4_ACCOUNTS";
 const SESSION_KEY = "ASTRA_V4_SESSION";
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
@@ -656,24 +660,39 @@ let currentUser = null;
 let currentMode = "ask";
 let activeController = null;
 let thinkingInterval = null;
-let thinkingSeconds = 0;
 let previewCodeText = "";
-let previewLanguageText = "Code";
 
-/* ==============================
-   DATABASE
-============================== */
+/* DOM HELPERS */
+const $ = id => document.getElementById(id);
 
+function bind(id,event,callback) {
+  const element = $(id);
+  if (element) element.addEventListener(event,callback);
+}
+
+/* AUTH SCREEN */
+function showRegister() {
+  $("loginForm").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+}
+
+function showLogin() {
+  $("registerForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+}
+
+/* DATABASE */
 function getDatabase() {
   try {
-    return JSON.parse(localStorage.getItem(DB_KEY)) || [];
+    const data = JSON.parse(localStorage.getItem(DB_KEY));
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
 }
 
-function saveDatabase() {
-  localStorage.setItem(DB_KEY,JSON.stringify(getDatabase()));
+function saveDatabase(db) {
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
 }
 
 function saveCurrentUser() {
@@ -686,40 +705,36 @@ function saveCurrentUser() {
 
   if (index !== -1) {
     db[index] = currentUser;
-    localStorage.setItem(DB_KEY,JSON.stringify(db));
+    saveDatabase(db);
   }
 }
 
 function makeId() {
-  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-  return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  return window.crypto?.randomUUID
+    ? crypto.randomUUID()
+    : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 }
 
-/* ==============================
-   AUTHENTICATION
-============================== */
-
-function showRegister() {
-  document.getElementById("loginForm").classList.add("hidden");
-  document.getElementById("registerForm").classList.remove("hidden");
-}
-
-function showLogin() {
-  document.getElementById("registerForm").classList.add("hidden");
-  document.getElementById("loginForm").classList.remove("hidden");
-}
-
+/* CREATE ACCOUNT */
 function createAccount() {
-  const username = document.getElementById("registerUsername").value.trim();
-  const keycode = document.getElementById("registerCode").value.trim();
+  const username = $("registerUsername").value.trim();
+  const keycode = $("registerCode").value.trim();
 
-  if (username.length < 3) return toast("Username must be at least 3 characters.");
-  if (keycode.length !== 4) return toast("Key-code must contain exactly 4 characters.");
+  if (username.length < 3) {
+    toast("Username must be at least 3 characters.");
+    return;
+  }
+
+  if (keycode.length !== 4) {
+    toast("Key-code must contain exactly 4 characters.");
+    return;
+  }
 
   const db = getDatabase();
 
   if (db.some(x => x.username.toLowerCase() === username.toLowerCase())) {
-    return toast("Username already exists.");
+    toast("Username already exists.");
+    return;
   }
 
   const account = {
@@ -734,7 +749,7 @@ function createAccount() {
   };
 
   db.push(account);
-  localStorage.setItem(DB_KEY,JSON.stringify(db));
+  saveDatabase(db);
 
   currentUser = account;
   localStorage.setItem(SESSION_KEY,username);
@@ -743,49 +758,64 @@ function createAccount() {
   toast("Account created successfully.");
 }
 
+/* LOGIN */
 function login() {
-  const username = document.getElementById("loginUsername").value.trim();
-  const keycode = document.getElementById("loginCode").value.trim();
+  const username = $("loginUsername").value.trim();
+  const keycode = $("loginCode").value.trim();
+
+  if (!username || !keycode) {
+    toast("Enter your username and key-code.");
+    return;
+  }
 
   const account = getDatabase().find(
     x => x.username.toLowerCase() === username.toLowerCase()
       && x.keycode === keycode
   );
 
-  if (!account) return toast("Incorrect username or key-code.");
+  if (!account) {
+    toast("Incorrect username or key-code.");
+    return;
+  }
 
   currentUser = account;
   localStorage.setItem(SESSION_KEY,account.username);
 
   openApplication();
+  toast("Welcome back!");
 }
 
+/* LOGOUT */
 function logout() {
-  if (activeController) stopGeneration();
-
+  stopGeneration();
   localStorage.removeItem(SESSION_KEY);
   currentUser = null;
 
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("authScreen").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  showLogin();
 }
 
+/* OPEN APP */
 function openApplication() {
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
 
-  document.getElementById("accountName").textContent =
+  $("accountName").textContent =
     "Logged in as " + currentUser.username;
+
+  if (!Array.isArray(currentUser.chats)) {
+    currentUser.chats = [];
+  }
+
+  if (!currentUser.model) currentUser.model = DEFAULT_MODEL;
 
   renderModes();
 
-  if (!currentUser.chats) currentUser.chats = [];
-
-  let chat = currentChat();
-
-  if (!chat) newChat();
-  else {
-    currentMode = chat.mode || "ask";
+  if (!currentChat()) {
+    newChat();
+  } else {
+    currentMode = currentChat().mode || "ask";
     updateModeUI();
     renderChat();
   }
@@ -793,10 +823,7 @@ function openApplication() {
   renderHistory();
 }
 
-/* ==============================
-   CHAT MANAGEMENT
-============================== */
-
+/* CHAT */
 function currentChat() {
   if (!currentUser) return null;
 
@@ -830,7 +857,7 @@ function openChat(id) {
   const chat = currentUser.chats.find(c => c.id === id);
   if (!chat) return;
 
-  if (activeController) stopGeneration();
+  stopGeneration();
 
   currentUser.activeChatId = id;
   currentMode = chat.mode || "ask";
@@ -843,18 +870,13 @@ function openChat(id) {
 }
 
 function deleteChat(id) {
-  const chat = currentUser.chats.find(c => c.id === id);
-  if (!chat) return;
-
   if (!confirm("Delete this chat?")) return;
 
   currentUser.chats = currentUser.chats.filter(c => c.id !== id);
 
   if (currentUser.activeChatId === id) {
-    currentUser.activeChatId = null;
-    if (currentUser.chats.length) {
-      currentUser.activeChatId = currentUser.chats[0].id;
-    }
+    currentUser.activeChatId =
+      currentUser.chats[0]?.id || null;
   }
 
   saveCurrentUser();
@@ -866,7 +888,7 @@ function deleteChat(id) {
 }
 
 function renderHistory() {
-  const container = document.getElementById("historyList");
+  const container = $("historyList");
   container.replaceChildren();
 
   currentUser.chats.forEach(chat => {
@@ -876,13 +898,12 @@ function renderHistory() {
     const open = document.createElement("button");
     open.className = "history-open";
     open.textContent = chat.title || "New chat";
-    open.onclick = () => openChat(chat.id);
+    open.addEventListener("click",() => openChat(chat.id));
 
     const del = document.createElement("button");
     del.className = "delete-chat";
     del.textContent = "×";
-    del.title = "Delete chat";
-    del.onclick = () => deleteChat(chat.id);
+    del.addEventListener("click",() => deleteChat(chat.id));
 
     row.append(open,del);
     container.append(row);
@@ -903,13 +924,10 @@ function persistMessage(role,text) {
   renderHistory();
 }
 
-/* ==============================
-   MODES
-============================== */
-
+/* MODES */
 function renderModes() {
-  const list = document.getElementById("modeList");
-  const select = document.getElementById("modeSelect");
+  const list = $("modeList");
+  const select = $("modeSelect");
 
   list.replaceChildren();
   select.replaceChildren();
@@ -919,7 +937,7 @@ function renderModes() {
     button.className = "mode-btn";
     button.textContent = mode.icon + "  " + mode.name;
     button.dataset.mode = mode.id;
-    button.onclick = () => setMode(mode.id);
+    button.addEventListener("click",() => setMode(mode.id));
     list.append(button);
 
     const option = document.createElement("option");
@@ -951,17 +969,14 @@ function updateModeUI() {
   });
 
   const mode = MODES.find(m => m.id === currentMode);
-  document.getElementById("modeSelect").value = currentMode;
-  document.getElementById("topbarTitle").textContent =
-    mode ? mode.name : "Ask AI";
+
+  $("modeSelect").value = currentMode;
+  $("topbarTitle").textContent = mode ? mode.name : "Ask AI";
 }
 
-/* ==============================
-   MESSAGE DISPLAY
-============================== */
-
+/* RENDER MESSAGES */
 function renderChat() {
-  const container = document.getElementById("messages");
+  const container = $("messages");
   container.replaceChildren();
 
   const chat = currentChat();
@@ -990,8 +1005,6 @@ function renderChat() {
 }
 
 function appendMessage(role,text,scroll=true) {
-  const container = document.getElementById("messages");
-
   const row = document.createElement("div");
   row.className = "message " + role;
 
@@ -1005,75 +1018,41 @@ function appendMessage(role,text,scroll=true) {
   renderMessageContent(content,text);
 
   row.append(avatar,content);
-  container.append(row);
+  $("messages").append(row);
 
-  if (scroll) container.scrollTop = container.scrollHeight;
+  if (scroll) $("messages").scrollTop = $("messages").scrollHeight;
 
   return content;
 }
-
-/*
-  Converts fenced code blocks into compact code cards.
-  Code is inserted using textContent, never innerHTML.
-*/
 
 function renderMessageContent(container,text) {
   container.replaceChildren();
 
   const pattern = /```([^\n`]*)\n([\s\S]*?)```/g;
-
   let lastIndex = 0;
   let match;
 
   while ((match = pattern.exec(text)) !== null) {
     const before = text.slice(lastIndex,match.index);
+    if (before.trim()) addPlainText(container,before);
 
-    if (before.trim()) {
-      addPlainText(container,before);
-    }
-
-    const language = match[1].trim() || "Code";
-    const code = match[2].replace(/\n$/,"");
-
-    createCodeCard(container,code,language);
+    createCodeCard(
+      container,
+      match[2].replace(/\n$/,""),
+      match[1].trim() || "Code"
+    );
 
     lastIndex = pattern.lastIndex;
   }
 
   const remaining = text.slice(lastIndex);
   if (remaining.trim()) addPlainText(container,remaining);
-
-  if (!text.trim()) {
-    container.textContent = "";
-  }
 }
 
 function addPlainText(container,text) {
-  const lines = text.split("\n");
-
-  lines.forEach((line,index) => {
-    const trimmed = line.trim();
-
-    if (!trimmed) {
-      container.append(document.createElement("br"));
-      return;
-    }
-
+  text.split("\n").forEach(line => {
     const paragraph = document.createElement("p");
-
-    // Basic safe formatting for bold text.
-    const parts = line.split(/(\*\*.*?\*\*)/g);
-
-    parts.forEach(part => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        const strong = document.createElement("strong");
-        strong.textContent = part.slice(2,-2);
-        paragraph.append(strong);
-      } else {
-        paragraph.append(document.createTextNode(part));
-      }
-    });
-
+    paragraph.textContent = line;
     container.append(paragraph);
   });
 }
@@ -1095,12 +1074,12 @@ function createCodeCard(container,code,language) {
   const copy = document.createElement("button");
   copy.className = "code-action";
   copy.textContent = "Copy";
-  copy.onclick = () => copyCode(code,copy);
+  copy.addEventListener("click",() => copyCode(code,copy));
 
   const preview = document.createElement("button");
   preview.className = "code-action";
   preview.textContent = "Full Preview";
-  preview.onclick = () => openCodePreview(code,language);
+  preview.addEventListener("click",() => openCodePreview(code,language));
 
   actions.append(copy,preview);
   header.append(lang,actions);
@@ -1115,18 +1094,11 @@ function createCodeCard(container,code,language) {
   pre.append(codeElement);
   scroll.append(pre);
 
-  const footer = document.createElement("div");
-  footer.className = "code-card-footer";
-  footer.textContent = "Scroll to view more code";
-
-  card.append(header,scroll,footer);
+  card.append(header,scroll);
   container.append(card);
 }
 
-/* ==============================
-   COPY & PREVIEW
-============================== */
-
+/* COPY */
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -1140,10 +1112,7 @@ async function copyText(text) {
     area.select();
 
     let success = false;
-
-    try {
-      success = document.execCommand("copy");
-    } catch {}
+    try { success = document.execCommand("copy"); } catch {}
 
     area.remove();
     return success;
@@ -1153,32 +1122,25 @@ async function copyText(text) {
 async function copyCode(code,button) {
   const success = await copyText(code);
 
-  if (success) {
-    const old = button.textContent;
-    button.textContent = "Copied ✓";
-    toast("Code copied.");
+  if (!success) return toast("Could not copy code.");
 
-    setTimeout(() => {
-      button.textContent = old;
-    },1500);
-  } else {
-    toast("Could not copy code.");
-  }
+  const old = button.textContent;
+  button.textContent = "Copied ✓";
+  toast("Code copied.");
+
+  setTimeout(() => button.textContent = old,1500);
 }
 
+/* PREVIEW */
 function openCodePreview(code,language) {
   previewCodeText = code;
-  previewLanguageText = language;
-
-  document.getElementById("previewCode").textContent = code;
-  document.getElementById("previewLanguage").textContent =
-    language.toUpperCase() + " — Full Preview";
-
-  document.getElementById("codePreview").classList.remove("hidden");
+  $("previewCode").textContent = code;
+  $("previewLanguage").textContent = language.toUpperCase() + " — Full Preview";
+  $("codePreview").classList.remove("hidden");
 }
 
 function closeCodePreview() {
-  document.getElementById("codePreview").classList.add("hidden");
+  $("codePreview").classList.add("hidden");
 }
 
 async function copyPreviewCode() {
@@ -1186,74 +1148,44 @@ async function copyPreviewCode() {
   toast(success ? "Code copied." : "Could not copy code.");
 }
 
-document.addEventListener("keydown",event => {
-  if (event.key === "Escape") closeCodePreview();
-
-  if (
-    event.key === "Enter" &&
-    !event.shiftKey &&
-    document.activeElement === document.getElementById("userInput")
-  ) {
-    event.preventDefault();
-    handleSend();
-  }
-});
-
-/* ==============================
-   SYSTEM INSTRUCTIONS
-============================== */
-
+/* SYSTEM PROMPT */
 function getSystemPrompt() {
-  const mode = MODES.find(m => m.id === currentMode);
-  const custom = currentUser.customAsk || "";
-
   const instructions = {
     ask:"Answer questions clearly and accurately.",
-    solve:"Help solve academic exercises step by step. Explain the method clearly.",
-    code:"Generate complete, practical code. Include setup instructions when useful.",
-    lua:"Inspect Lua and Roblox Lua code. Identify bugs and explain safe corrections.",
-    explain:"Explain difficult topics in simple language with examples.",
-    research:"Research the topic carefully. Distinguish verified facts from uncertainty.",
-    fix:"Find errors in the supplied code and provide a corrected version.",
-    creative:"Help with creative ideas, writing, and original concepts."
+    solve:"Help solve exercises step by step.",
+    code:"Generate complete practical code.",
+    lua:"Inspect Lua and Roblox Lua code for bugs.",
+    explain:"Explain difficult topics simply.",
+    research:"Research carefully and distinguish facts from uncertainty.",
+    fix:"Find code errors and provide corrected code.",
+    creative:"Help with creative ideas and original writing."
   };
 
   return `
-You are Astra AI +, a helpful general-purpose assistant.
+You are Astra AI +, a helpful assistant.
+Current mode: ${currentMode}.
+Instructions: ${instructions[currentMode] || instructions.ask}
 
-Current mode: ${mode ? mode.name : "Ask AI"}.
-Mode instructions: ${instructions[currentMode] || instructions.ask}
+Rules:
+- Respond in the user's language.
+- Be accurate and honest.
+- Use fenced code blocks with language names for code.
+- Provide complete code when requested.
+- Do not claim to have tested code unless actually tested.
+- Do not reveal hidden reasoning.
+- State uncertainty when needed.
 
-General rules:
-- Be truthful. Never invent sources or facts.
-- Follow the user's language.
-- Be clear and useful.
-- When writing code, use fenced code blocks with the correct language.
-- If the user requests complete code, provide a complete working version when possible.
-- Do not claim to have run or tested code unless you actually did.
-- Do not reveal hidden internal reasoning. Give concise explanations instead.
-- If uncertain, say so.
-- Respect safety and privacy.
-
-User's custom instructions:
-${custom}
+Custom user instructions:
+${currentUser.customAsk || ""}
 `;
 }
 
-/* ==============================
-   THINKING INDICATOR
-============================== */
-
+/* THINKING */
 function startThinking(element) {
-  thinkingSeconds = 0;
-
-  const phrases = [
-    "تفكير.",
-    "تفكير..",
-    "تفكير…"
-  ];
-
   let index = 0;
+  let seconds = 0;
+
+  const phrases = ["تفكير.","تفكير..","تفكير…"];
 
   element.classList.add("thinking");
 
@@ -1264,7 +1196,7 @@ function startThinking(element) {
     main.textContent = phrases[index % phrases.length];
     element.append(main);
 
-    if (thinkingSeconds >= 15) {
+    if (seconds >= 15) {
       const note = document.createElement("div");
       note.className = "thinking-note";
       note.textContent = "ممكن يأخذ منك وقت عشان يأخذ أفضل إجابة لك.";
@@ -1272,7 +1204,7 @@ function startThinking(element) {
     }
 
     index++;
-    thinkingSeconds++;
+    seconds++;
   }
 
   update();
@@ -1294,16 +1226,11 @@ function stopGeneration() {
 
   stopThinking();
 
-  const button = document.getElementById("sendButton");
-  button.textContent = "Send ↑";
-  button.classList.remove("stop");
-  button.onclick = handleSend;
+  $("sendButton").textContent = "Send ↑";
+  $("sendButton").classList.remove("stop");
 }
 
-/* ==============================
-   GEMINI API
-============================== */
-
+/* GEMINI */
 function getGeminiUrl(model) {
   return "https://generativelanguage.googleapis.com/v1beta/models/"
     + encodeURIComponent(model)
@@ -1325,7 +1252,7 @@ function isModelError(message) {
 
 async function requestGemini(model,history,signal) {
   const body = {
-    systemInstruction: {
+    systemInstruction:{
       parts:[{text:getSystemPrompt()}]
     },
     contents:history,
@@ -1336,60 +1263,51 @@ async function requestGemini(model,history,signal) {
     }
   };
 
-  // Research mode requests Google Search grounding.
   if (currentMode === "research") {
     body.tools = [{google_search:{}}];
   }
 
-  const response = await fetch(
-    getGeminiUrl(model),
-    {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "x-goog-api-key":currentUser.apiKey
-      },
-      body:JSON.stringify(body),
-      signal
-    }
-  );
+  const response = await fetch(getGeminiUrl(model),{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-goog-api-key":currentUser.apiKey
+    },
+    body:JSON.stringify(body),
+    signal
+  });
 
   const data = await response.json();
 
   if (!response.ok) {
-    const message = data?.error?.message || "Gemini API request failed.";
-    throw new Error(message);
+    throw new Error(data?.error?.message || "Gemini API request failed.");
   }
 
   const answer = data?.candidates?.[0]?.content?.parts
     ?.map(part => part.text || "")
     .join("");
 
-  if (!answer) {
-    throw new Error("The model returned an empty response.");
-  }
+  if (!answer) throw new Error("The model returned an empty response.");
 
   return answer;
 }
 
-/* ==============================
-   SEND MESSAGE
-============================== */
-
+/* SEND */
 async function handleSend() {
   if (activeController) {
     stopGeneration();
     return;
   }
 
-  const input = document.getElementById("userInput");
+  const input = $("userInput");
   const text = input.value.trim();
 
   if (!text) return;
 
   if (!currentUser.apiKey) {
     openSettings();
-    return toast("Add your Gemini API key in Settings first.");
+    toast("Add your Gemini API key first.");
+    return;
   }
 
   let chat = currentChat();
@@ -1407,129 +1325,96 @@ async function handleSend() {
   const output = appendMessage("assistant","");
   startThinking(output);
 
-  const button = document.getElementById("sendButton");
-  button.textContent = "Stop ■";
-  button.classList.add("stop");
-  button.onclick = stopGeneration;
+  $("sendButton").textContent = "Stop ■";
+  $("sendButton").classList.add("stop");
 
-  activeController = new AbortController();
+  const controller = new AbortController();
+  activeController = controller;
 
-  const signal = activeController.signal;
-
-  // Existing history excludes the current user message.
   const history = chat.history || [];
-
   const requestHistory = [
     ...history,
     {role:"user",parts:[{text}]}
   ];
 
   let model = currentUser.model || DEFAULT_MODEL;
-  let answer = "";
 
   try {
+    let answer;
+
     try {
-      answer = await requestGemini(model,requestHistory,signal);
+      answer = await requestGemini(model,requestHistory,controller.signal);
     } catch (error) {
-      if (signal.aborted) throw error;
+      if (controller.signal.aborted) throw error;
+      if (!isModelError(error.message) || model === DEFAULT_MODEL) throw error;
 
-      if (!isModelError(error.message)) throw error;
-
-      // Automatic model repair, only for model availability errors.
-      const fallbackModel = DEFAULT_MODEL;
-
-      if (model === fallbackModel) throw error;
-
-      model = fallbackModel;
-      currentUser.model = fallbackModel;
+      model = DEFAULT_MODEL;
+      currentUser.model = model;
       saveCurrentUser();
 
-      answer = await requestGemini(model,requestHistory,signal);
+      answer = await requestGemini(model,requestHistory,controller.signal);
 
-      answer =
-        "تم إصلاح الموديل تلقائياً إلى " + fallbackModel + ".\n\n"
-        + answer;
-
+      answer = "تم إصلاح الموديل تلقائياً إلى " + model + ".\n\n" + answer;
       toast("تم الإصلاح بنجاح.");
     }
 
-    if (signal.aborted) return;
+    if (controller.signal.aborted) return;
 
     stopThinking();
     output.classList.remove("thinking");
-
     renderMessageContent(output,answer);
 
     chat.history = requestHistory.concat([
       {role:"model",parts:[{text:answer}]}
     ]);
 
-    chat.messages.push({
-      role:"assistant",
-      text:answer
-    });
-
+    chat.messages.push({role:"assistant",text:answer});
     saveCurrentUser();
 
   } catch (error) {
     stopThinking();
     output.classList.remove("thinking");
 
-    if (error.name === "AbortError" || signal.aborted) {
+    if (error.name === "AbortError" || controller.signal.aborted) {
       output.textContent = "تم إيقاف التوليد.";
     } else {
       output.textContent = "Error: " + error.message;
       toast("حدث خطأ أثناء الاتصال.");
-    }
 
-    if (error.name !== "AbortError" && !signal.aborted) {
       chat.messages.push({
         role:"assistant",
         text:"Error: " + error.message
       });
+
       saveCurrentUser();
     }
 
   } finally {
-    if (activeController === null || activeController === undefined ||
-        activeController.signal === signal) {
+    if (activeController === controller) {
       activeController = null;
       stopThinking();
-
-      button.textContent = "Send ↑";
-      button.classList.remove("stop");
-      button.onclick = handleSend;
+      $("sendButton").textContent = "Send ↑";
+      $("sendButton").classList.remove("stop");
     }
   }
 }
 
-/* ==============================
-   SETTINGS
-============================== */
-
+/* SETTINGS */
 function openSettings() {
-  if (!currentUser) return;
-
-  document.getElementById("settingApiKey").value =
-    currentUser.apiKey || "";
-
-  document.getElementById("settingModel").value =
-    currentUser.model || DEFAULT_MODEL;
-
-  document.getElementById("settingMemory").value =
-    currentUser.customAsk || "";
-
-  document.getElementById("settingsOverlay").classList.remove("hidden");
+  $("settingApiKey").value = currentUser.apiKey || "";
+  $("settingModel").value = currentUser.model || DEFAULT_MODEL;
+  $("settingMemory").value = currentUser.customAsk || "";
+  $("settingsOverlay").classList.remove("hidden");
 }
 
 function closeSettings() {
-  document.getElementById("settingsOverlay").classList.add("hidden");
+  $("settingsOverlay").classList.add("hidden");
 }
 
 function saveSettings() {
-  const apiKey = document.getElementById("settingApiKey").value.trim();
-  const model = document.getElementById("settingModel").value.trim();
-  const memory = document.getElementById("settingMemory").value.trim();
+  const apiKey = $("settingApiKey").value.trim();
+  const model = $("settingModel").value.trim();
+  const memory = $("settingMemory").value.trim();
 
   if (!model) return toast("Enter a model name.");
 
@@ -1539,16 +1424,12 @@ function saveSettings() {
 
   saveCurrentUser();
   closeSettings();
-
   toast("Settings saved.");
 }
 
-/* ==============================
-   UTILITIES
-============================== */
-
+/* UI */
 function toggleSidebar(force) {
-  const sidebar = document.getElementById("sidebar");
+  const sidebar = $("sidebar");
 
   if (typeof force === "boolean") {
     sidebar.classList.toggle("open",force);
@@ -1560,8 +1441,7 @@ function toggleSidebar(force) {
 let toastTimeout;
 
 function toast(message) {
-  const element = document.getElementById("toast");
-
+  const element = $("toast");
   element.textContent = message;
   element.classList.remove("hidden");
 
@@ -1572,17 +1452,54 @@ function toast(message) {
   },2500);
 }
 
-/* ==============================
-   STARTUP
-============================== */
+/* EVENT BINDINGS
+   All buttons are connected here after the page exists.
+*/
+bind("loginButton","click",login);
+bind("registerButton","click",createAccount);
+bind("showRegisterButton","click",showRegister);
+bind("showLoginButton","click",showLogin);
 
+bind("newChatButton","click",newChat);
+bind("settingsButton","click",openSettings);
+bind("logoutButton","click",logout);
+
+bind("saveSettingsButton","click",saveSettings);
+bind("cancelSettingsButton","click",closeSettings);
+
+bind("openSidebarButton","click",() => toggleSidebar());
+bind("closeSidebarButton","click",() => toggleSidebar(false));
+
+bind("sendButton","click",handleSend);
+bind("modeSelect","change",event => setMode(event.target.value));
+
+bind("closePreviewTop","click",closeCodePreview);
+bind("closePreviewBottom","click",closeCodePreview);
+bind("copyPreviewButton","click",copyPreviewCode);
+
+bind("userInput","keydown",event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    handleSend();
+  }
+});
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") closeCodePreview();
+});
+
+/* STARTUP */
 (function initialize() {
-  const savedUsername = localStorage.getItem(SESSION_KEY);
+  let username = null;
 
-  if (!savedUsername) return;
+  try {
+    username = localStorage.getItem(SESSION_KEY);
+  } catch {}
+
+  if (!username) return;
 
   const account = getDatabase().find(
-    x => x.username === savedUsername
+    x => x.username === username
   );
 
   if (!account) {
@@ -1591,13 +1508,8 @@ function toast(message) {
   }
 
   currentUser = account;
-
-  if (!currentUser.chats) currentUser.chats = [];
-  if (!currentUser.model) currentUser.model = DEFAULT_MODEL;
-
   openApplication();
 })();
 </script>
-
 </body>
 </html>
