@@ -5,1473 +5,562 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astra AI ++</title>
-
 <style>
-:root {
-  --bg:#090d14;
-  --panel:#101722;
-  --panel2:#151f2d;
-  --border:#263244;
-  --text:#edf2fa;
-  --muted:#8b9aaf;
-  --accent:#7c9cff;
-  --danger:#ff6577;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;height:100dvh;overflow:hidden
-}
+body{margin:0;background:#090b10;color:#f2f4f8;font-family:Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-/* AUTH */
-#authScreen{
-  min-height:100dvh;display:flex;align-items:center;
-  justify-content:center;padding:20px
-}
-.auth-card{
-  width:100%;max-width:390px;padding:28px;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:18px
-}
-.logo{text-align:center;font-size:29px;font-weight:800}
-.logo span,.sidebar-logo span{color:var(--accent)}
-.subtitle{
-  color:var(--muted);text-align:center;
-  margin:8px 0 28px;font-size:13px
-}
-.auth-card input{
-  width:100%;padding:14px;background:var(--bg);
-  color:white;border:1px solid var(--border);
-  border-radius:9px;outline:none;margin-bottom:12px
-}
-.primary-btn,.secondary-btn{
-  width:100%;padding:14px;border-radius:9px;
-  font-weight:bold;margin-top:8px
-}
-.primary-btn{
-  background:var(--accent);color:#07101e;border:0
-}
-.secondary-btn{
-  background:var(--panel2);color:white;
-  border:1px solid var(--border)
-}
-.auth-switch{
-  text-align:center;color:var(--muted);
-  font-size:13px;margin-top:20px
-}
-.auth-switch button{
-  background:none;border:0;color:var(--accent)
-}
-
-/* APP */
-#app{height:100dvh;display:flex}
-.sidebar{
-  width:265px;flex-shrink:0;background:#0d131d;
-  border-right:1px solid var(--border);
-  display:flex;flex-direction:column;padding:16px;
-  transition:transform .2s
-}
-.sidebar-top{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:20px
-}
-.sidebar-logo{font-weight:800;font-size:21px}
-.small-btn{
-  background:var(--panel2);border:1px solid var(--border);
-  color:white;border-radius:8px;padding:9px 12px
-}
-.new-chat{
-  width:100%;padding:12px;background:var(--accent);
-  color:#07101e;border:0;border-radius:9px;
-  font-weight:bold;margin-bottom:20px
-}
-.section-label{
-  color:var(--muted);font-size:11px;
-  text-transform:uppercase;margin-bottom:10px
-}
-#chatList{flex:1;overflow-y:auto}
-.chat-item{
-  display:flex;align-items:center;gap:7px;
-  padding:10px;border-radius:8px;margin-bottom:5px;
-  color:#c5d0df;cursor:pointer;font-size:13px
-}
-.chat-item:hover,.chat-item.active{background:var(--panel2)}
-.chat-title{
-  flex:1;overflow:hidden;white-space:nowrap;
-  text-overflow:ellipsis
-}
-.delete-chat{
-  background:none;border:0;color:var(--muted);padding:4px
-}
-.delete-chat:hover{color:var(--danger)}
-.sidebar-bottom{
-  border-top:1px solid var(--border);padding-top:13px
-}
-.user-info{
-  color:var(--muted);font-size:12px;
-  margin-bottom:12px;overflow:hidden;text-overflow:ellipsis
-}
-.sidebar-action{
-  width:100%;background:transparent;
-  border:1px solid var(--border);color:white;
-  border-radius:8px;padding:11px;margin-top:7px;
-  text-align:left
-}
-
-/* MAIN */
+#authScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(390px,100%);background:#11151e;border:1px solid #252c39;border-radius:18px;padding:25px}
+.logo{font-size:27px;font-weight:800;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#8993a5;margin-bottom:22px}
+.field{width:100%;padding:13px;background:#090d15;border:1px solid #30394a;border-radius:9px;color:white;margin:7px 0;outline:none}
+.btn{border:0;border-radius:9px;padding:12px 15px;background:#e8edf7;color:#10131a;font-weight:700}
+.btn.secondary{background:#202735;color:#e7ecf5}
+.btn.full{width:100%;margin-top:9px}
+#app{height:100dvh;display:flex;overflow:hidden}
+.sidebar{width:265px;flex-shrink:0;background:#0d1119;border-right:1px solid #202735;padding:14px;display:flex;flex-direction:column}
+.brand{font-size:20px;font-weight:800;padding:10px 5px 18px}
+.sidebtn{width:100%;text-align:left;background:#171e2a;color:#e8edf7;border:1px solid #273142;padding:11px;border-radius:9px;margin-bottom:8px}
+.chat-list{overflow:auto;flex:1;margin-top:10px}
+.chat-item{padding:11px;border-radius:8px;color:#b6c0d0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-item.active,.chat-item:hover{background:#202938;color:white}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{
-  height:60px;flex-shrink:0;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:12px;padding:0 18px
+.topbar{height:55px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #202735}
+.topbar button{background:#171e2a;color:white;border:1px solid #30394a;border-radius:8px;padding:8px 12px}
+.messages{flex:1;overflow:auto;padding:22px max(15px,calc((100% - 850px)/2))}
+.welcome{text-align:center;color:#9ba6b8;margin:15vh 0 0}
+.welcome h1{color:#f2f4f8}
+.message{margin:0 0 20px;max-width:100%;line-height:1.6}
+.message.user{margin-left:auto;max-width:min(85%,650px);background:#1b2432;border:1px solid #2a3547;padding:12px 14px;border-radius:14px}
+.message.assistant{padding:5px 2px}
+.role{font-size:12px;color:#8d9ab0;margin-bottom:5px}
+.message-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.message-image{width:105px;height:105px;object-fit:cover;border-radius:10px;display:block;margin:8px 0;cursor:pointer;border:1px solid #3a4557}
+.code-card{background:#0c111a;border:1px solid #30394a;border-radius:10px;overflow:hidden;margin:12px 0}
+.code-head{padding:9px 12px;background:#171e2a;display:flex;justify-content:space-between;align-items:center;color:#aab6c9;font-size:12px}
+.code-head button{background:#293448;color:white;border:0;padding:6px 10px;border-radius:6px}
+.code-card pre{padding:12px;overflow:auto;max-height:280px;color:#d9e3f5;font-size:12px}
+.composer-wrap{padding:12px 15px 16px;border-top:1px solid #202735;background:#0b0e15}
+.composer{max-width:850px;margin:auto}
+.controls{display:flex;gap:8px;margin-bottom:8px}
+.controls select{flex:1;min-width:0;background:#171e2a;color:white;border:1px solid #30394a;padding:9px;border-radius:8px}
+.input-row{display:flex;align-items:flex-end;gap:8px;background:#151b26;border:1px solid #30394a;border-radius:13px;padding:8px}
+#userInput{flex:1;min-width:0;max-height:140px;resize:vertical;background:transparent;color:white;border:0;outline:0;padding:8px}
+.icon-btn{background:#252f40;color:white;border:0;border-radius:9px;padding:10px}
+#sendButton{background:#e8edf7;color:#10131a;font-weight:bold;min-width:48px}
+.thinking{font-size:12px;color:#9ca9bb;padding:8px;display:none}
+.image-preview{display:flex;align-items:center;gap:9px;padding:5px 0}
+.image-preview img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.image-preview button{background:#30394a;color:white;border:0;border-radius:7px;padding:7px}
+#settingsOverlay,#previewOverlay,#imageLightbox{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:15px;z-index:10}
+.modal{width:min(450px,100%);max-height:90vh;overflow:auto;background:#111722;border:1px solid #30394a;border-radius:15px;padding:19px}
+.modal h2{margin-top:0}
+.modal label{display:block;color:#aab6c9;font-size:13px;margin-top:12px}
+.modal textarea{min-height:75px;resize:vertical}
+.modal-actions{display:flex;gap:8px;margin-top:15px}
+.modal-actions button{flex:1}
+#previewCode{white-space:pre;overflow:auto;max-height:65vh;background:#080c13;padding:12px;border-radius:8px}
+#imageLightbox img{max-width:95vw;max-height:85vh;object-fit:contain;border-radius:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252f40;color:white;padding:11px 16px;border-radius:9px;z-index:20;display:none}
+@media(max-width:650px){
+.sidebar{width:220px}
+.messages{padding:15px}
+.message.user{max-width:94%}
+.topbar{padding:0 10px}
 }
-.topbar-title{font-weight:bold;flex:1}
-.mode-select{
-  background:var(--panel2);border:1px solid var(--border);
-  color:white;border-radius:8px;padding:9px;max-width:165px
-}
-.messages{flex:1;overflow-y:auto;padding:25px 18px}
-.welcome{
-  max-width:650px;margin:12vh auto 0;text-align:center
-}
-.welcome h1{font-size:32px;margin-bottom:10px}
-.welcome p{color:var(--muted)}
-.message{
-  max-width:850px;margin:0 auto 25px;
-  display:flex;gap:12px
-}
-.avatar{
-  width:32px;height:32px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:10px;background:var(--panel2);
-  font-size:13px;font-weight:bold
-}
-.message-body{min-width:0;flex:1;line-height:1.65;overflow-wrap:anywhere}
-.message-role{
-  font-size:12px;font-weight:bold;
-  margin-bottom:6px;color:#aebbd0
-}
-.message-content{font-size:14px;white-space:normal}
-.message-content p{margin:0 0 12px}
-.message-content ul,.message-content ol{padding-left:22px}
-.message-content code:not(pre code){
-  background:var(--panel2);padding:2px 5px;border-radius:4px
-}
-
-/* CODE CARDS */
-.code-card{
-  width:100%;max-width:650px;margin:12px 0;
-  background:#080d15;border:1px solid var(--border);
-  border-radius:11px;overflow:hidden
-}
-.code-card-header{
-  display:flex;align-items:center;gap:10px;
-  padding:9px 11px;background:#111a27;
-  border-bottom:1px solid var(--border)
-}
-.code-language{
-  color:#aebbd0;font-size:11px;flex:1;text-transform:uppercase
-}
-.code-actions{display:flex;gap:6px}
-.code-actions button{
-  background:#202c3e;color:white;
-  border:1px solid #34435a;border-radius:6px;
-  padding:6px 9px;font-size:11px
-}
-.code-scroll{max-height:190px;overflow:auto;padding:12px}
-.code-scroll pre,.preview-code{
-  margin:0;white-space:pre;font-family:Consolas,monospace;
-  font-size:12px;line-height:1.55;tab-size:4
-}
-.code-scroll code{color:#d5e2f5}
-
-/* COMPOSER */
-.input-area{padding:12px 18px 18px;flex-shrink:0}
-.composer{
-  max-width:850px;margin:auto;background:var(--panel);
-  border:1px solid var(--border);border-radius:13px;padding:10px
-}
-#userInput{
-  display:block;width:100%;resize:none;min-height:48px;
-  max-height:180px;background:transparent;color:white;
-  border:0;outline:none;padding:8px;font-size:14px
-}
-.composer-bottom{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:8px
-}
-.composer-hint{color:var(--muted);font-size:11px}
-.send-btn{
-  background:var(--accent);border:0;border-radius:8px;
-  padding:10px 19px;font-weight:bold;color:#07101e
-}
-.send-btn.stop{background:var(--danger);color:white}
-.thinking{
-  color:var(--muted);font-size:13px;
-  max-width:850px;margin:0 auto 12px;min-height:20px
-}
-.attach-btn{
-  background:var(--panel2);border:1px solid var(--border);
-  color:white;border-radius:8px;padding:9px 12px
-}
-.image-preview{
-  display:flex;align-items:center;gap:10px;
-  margin:8px;padding:8px;background:var(--panel2);
-  border-radius:9px;overflow:hidden
-}
-.image-preview img{
-  width:65px;height:65px;object-fit:cover;border-radius:7px
-}
-.image-preview span{flex:1;overflow:hidden;text-overflow:ellipsis}
-.image-preview button{
-  background:transparent;color:var(--danger);border:0;padding:8px
-}
-.message-image{
-  display:block;max-width:260px;max-height:260px;
-  object-fit:contain;border-radius:10px;margin:8px 0;
-  border:1px solid var(--border)
-}
-
-/* MODALS */
-.overlay{
-  position:fixed;inset:0;z-index:20;background:#000a;
-  display:flex;align-items:center;justify-content:center;padding:15px
-}
-.modal{
-  width:100%;max-width:550px;max-height:90dvh;
-  overflow-y:auto;background:var(--panel);
-  border:1px solid var(--border);border-radius:15px;padding:20px
-}
-.modal-header{
-  display:flex;align-items:center;
-  justify-content:space-between;margin-bottom:18px
-}
-.modal-header h2{font-size:19px;margin:0}
-.close-btn{
-  background:var(--panel2);color:white;
-  border:0;border-radius:7px;padding:8px 11px
-}
-.setting-label{
-  display:block;font-size:12px;color:#b8c4d6;
-  margin:15px 0 7px
-}
-.setting-input{
-  width:100%;background:var(--bg);
-  border:1px solid var(--border);border-radius:8px;
-  padding:12px;color:white;outline:none
-}
-.setting-help{
-  color:var(--muted);font-size:11px;line-height:1.5;margin-top:7px
-}
-.save-settings{
-  width:100%;margin-top:20px;padding:13px;
-  border:0;border-radius:8px;background:var(--accent);
-  font-weight:bold;color:#07101e
-}
-
-/* CODE PREVIEW */
-.preview-modal{
-  width:100%;max-width:900px;height:85dvh;
-  display:flex;flex-direction:column;background:var(--panel);
-  border:1px solid var(--border);border-radius:13px;overflow:hidden
-}
-.preview-header{
-  display:flex;align-items:center;gap:10px;
-  padding:12px;border-bottom:1px solid var(--border)
-}
-.preview-header strong{flex:1}
-.preview-body{flex:1;overflow:auto;padding:16px;background:#080d15}
-.preview-code{color:#d5e2f5}
-
-/* TOAST */
-.toast{
-  position:fixed;z-index:50;bottom:25px;left:50%;
-  transform:translateX(-50%);background:#263449;
-  color:white;padding:11px 17px;border-radius:9px;
-  font-size:13px;box-shadow:0 5px 20px #0005
-}
-
-@media(max-width:700px){
-  .sidebar{
-    position:fixed;z-index:10;top:0;bottom:0;left:0;
-    transform:translateX(-105%)
-  }
-  .sidebar.open{transform:translateX(0)}
-  .topbar{padding:0 11px}
-  .messages{padding:18px 12px}
-  .input-area{padding:9px}
-  .welcome h1{font-size:25px}
+@media(max-width:480px){
+.sidebar{position:fixed;z-index:5;left:0;top:0;bottom:0;transform:translateX(-105%);transition:.2s;box-shadow:10px 0 30px #0008}
+.sidebar.open{transform:translateX(0)}
+.message-image{width:90px;height:90px}
 }
 </style>
 </head>
-
 <body>
 
-<div id="authScreen">
-  <div class="auth-card">
-    <div class="logo">Astra <span>AI ++</span></div>
-    <div class="subtitle">Your AI workspace</div>
-
-    <div id="loginForm">
-      <input id="loginUsername" placeholder="Username" autocomplete="username">
-      <input id="loginCode" placeholder="4-character Key-code" maxlength="4">
-      <button type="button" class="primary-btn" id="loginButton">Login</button>
-      <div class="auth-switch">
-        Don't have an account?
-        <button type="button" id="showRegisterButton">Create Account</button>
-      </div>
-    </div>
-
-    <div id="registerForm" class="hidden">
-      <input id="registerUsername" placeholder="Username" autocomplete="username">
-      <input id="registerCode" placeholder="Create 4-character Key-code" maxlength="4">
-      <button type="button" class="primary-btn" id="registerButton">Create Account</button>
-      <div class="auth-switch">
-        Already have an account?
-        <button type="button" id="showLoginButton">Login</button>
-      </div>
-    </div>
-
-    <button type="button" class="secondary-btn" id="guestButton">Join as Guest</button>
-  </div>
+<section id="authScreen">
+<div class="auth-card">
+<div class="logo">Astra AI ++</div>
+<div class="sub">Your personal AI workspace</div>
+<div id="loginPanel">
+<input id="loginUsername" class="field" placeholder="Username" autocomplete="username">
+<input id="loginCode" class="field" placeholder="4-character Key Code" maxlength="4">
+<button id="loginButton" class="btn full">Login</button>
+<button id="showRegisterButton" class="btn secondary full">Create Account</button>
+<button id="guestButton" class="btn secondary full">Join as Guest</button>
 </div>
+<div id="registerPanel" class="hidden">
+<input id="registerUsername" class="field" placeholder="Choose username">
+<input id="registerCode" class="field" placeholder="Create 4-character Key Code" maxlength="4">
+<button id="registerButton" class="btn full">Create Account</button>
+<button id="showLoginButton" class="btn secondary full">Back to Login</button>
+</div>
+</div>
+</section>
 
 <div id="app" class="hidden">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <div class="sidebar-logo">Astra <span>AI ++</span></div>
-      <button class="small-btn" id="closeSidebarButton">✕</button>
-    </div>
-
-    <button class="new-chat" id="newChatButton">＋ New Chat</button>
-
-    <div class="section-label">Your Chats</div>
-    <div id="chatList"></div>
-
-    <div class="sidebar-bottom">
-      <div class="user-info" id="userInfo"></div>
-      <button class="sidebar-action" id="settingsButton">⚙ Settings</button>
-      <button class="sidebar-action" id="logoutButton">↪ Logout</button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <button class="small-btn" id="menuButton">☰</button>
-      <div class="topbar-title">Astra AI ++</div>
-
-      <select class="mode-select" id="modeSelect">
-        <option value="Ask AI">Ask AI</option>
-        <option value="Solve Questions">Solve Questions</option>
-        <option value="Generate Code">Generate Code</option>
-        <option value="Lua Bug Checker">Lua Bug Checker</option>
-        <option value="Explain">Explain</option>
-        <option value="Research">Research</option>
-        <option value="Code Fixer">Code Fixer</option>
-        <option value="Creative">Creative</option>
-      </select>
-    </header>
-
-    <section class="messages" id="messages">
-      <div class="welcome" id="welcome">
-        <h1>Welcome to Astra AI ++</h1>
-        <p>What would you like to work on today?</p>
-      </div>
-    </section>
-
-    <div class="input-area">
-      <div class="thinking" id="thinking"></div>
-
-      <div class="composer">
-        <div id="imagePreview" class="hidden"></div>
-
-        <input type="file" id="imageInput"
-          accept="image/png,image/jpeg,image/webp" hidden>
-
-        <textarea id="userInput"
-          placeholder="Message Astra AI ++..." rows="2"></textarea>
-
-        <div class="composer-bottom">
-          <div style="display:flex;align-items:center;gap:8px">
-            <button class="attach-btn" id="attachImageButton" type="button">＋ Image</button>
-            <span class="composer-hint">Astra AI ++</span>
-          </div>
-          <button class="send-btn" id="sendButton">Send ↑</button>
-        </div>
-      </div>
-    </div>
-  </main>
+<aside class="sidebar" id="sidebar">
+<div class="brand">Astra AI ++</div>
+<button class="sidebtn" id="newChatButton">＋ New Chat</button>
+<div id="chatList" class="chat-list"></div>
+<button class="sidebtn" id="settingsButton">⚙ Settings</button>
+<button class="sidebtn" id="logoutButton">↪ Logout</button>
+</aside>
+<main class="main">
+<header class="topbar">
+<button id="menuButton">☰</button>
+<strong id="chatTitle">New Chat</strong>
+<button id="topSettingsButton">Settings</button>
+</header>
+<div class="messages" id="messages">
+<div class="welcome" id="welcome">
+<h1>What can I help with?</h1>
+<p>Ask, create, learn and build with Astra.</p>
+</div>
+</div>
+<div class="composer-wrap">
+<div class="composer">
+<div class="controls">
+<select id="modeSelect">
+<option value="Ask AI">Ask AI</option>
+<option value="Solve Questions">Solve Questions</option>
+<option value="Generate Code">Generate Code</option>
+<option value="Lua Bug Checker">Lua Bug Checker</option>
+<option value="Explain">Explain</option>
+<option value="Research">Research</option>
+<option value="Code Fixer">Code Fixer</option>
+<option value="Creative">Creative</option>
+</select>
+</div>
+<div id="imagePreview" class="image-preview hidden"></div>
+<div class="input-row">
+<button id="attachImageButton" class="icon-btn" title="Attach image">＋</button>
+<input type="file" id="imageInput" accept="image/*" hidden>
+<textarea id="userInput" rows="1" placeholder="Message Astra..."></textarea>
+<button id="sendButton" class="icon-btn">↑</button>
+</div>
+<div class="thinking" id="thinking">Astra is thinking...</div>
+</div>
+</div>
+</main>
 </div>
 
-<div id="settingsOverlay" class="overlay hidden">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Settings</h2>
-      <button class="close-btn" id="closeSettingsButton">✕</button>
-    </div>
-
-    <label class="setting-label">Gemini API Key</label>
-    <input class="setting-input" id="apiKeyInput" type="password"
-      placeholder="Enter your Gemini API Key">
-
-    <label class="setting-label">Gemini Model</label>
-    <input class="setting-input" id="modelInput"
-      placeholder="Enter a supported Gemini model">
-
-    <div class="setting-help">Use a model available to your Gemini API account.</div>
-
-    <label class="setting-label">Custom Ask</label>
-    <textarea class="setting-input" id="customAskInput"
-      rows="3" placeholder="Additional instructions..."></textarea>
-
-    <label class="setting-label">Custom Memory</label>
-    <textarea class="setting-input" id="customMemoryInput"
-      rows="3" placeholder="Information Astra should consider..."></textarea>
-
-    <button class="save-settings" id="saveSettingsButton">Save Settings</button>
-
-    <div class="setting-help">
-      Settings are saved in this browser. API keys stored in browser storage
-      are not secure for public websites.
-    </div>
-  </div>
+<div id="settingsOverlay" class="hidden">
+<div class="modal">
+<h2>Settings</h2>
+<label>Gemini API Key</label>
+<input id="apiKeyInput" class="field" type="password" placeholder="Enter Gemini API Key">
+<label>Gemini Model</label>
+<input id="modelInput" class="field" value="gemini-3.5-flash-lite">
+<label>Custom Ask</label>
+<textarea id="customAskInput" class="field" placeholder="Extra instructions..."></textarea>
+<label>Custom Memory</label>
+<textarea id="customMemoryInput" class="field" placeholder="Information for your AI..."></textarea>
+<div class="modal-actions">
+<button id="saveSettingsButton" class="btn">Save & Exit</button>
+<button id="closeSettingsButton" class="btn secondary">Cancel</button>
+</div>
+</div>
 </div>
 
-<div id="codePreview" class="overlay hidden">
-  <div class="preview-modal">
-    <div class="preview-header">
-      <strong id="previewLanguage">Code Preview</strong>
-      <button class="close-btn" id="copyPreviewButton">Copy</button>
-      <button class="close-btn" id="closePreviewButton">✕</button>
-    </div>
-    <div class="preview-body">
-      <pre class="preview-code"><code id="previewCode"></code></pre>
-    </div>
-  </div>
+<div id="previewOverlay" class="hidden">
+<div class="modal">
+<h2 id="previewLanguage">Code Preview</h2>
+<pre id="previewCode"></pre>
+<div class="modal-actions">
+<button id="copyPreviewButton" class="btn">Copy</button>
+<button id="closePreviewButton" class="btn secondary">Close</button>
+</div>
+</div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="imageLightbox" class="hidden">
+<img id="lightboxImage" alt="Image preview">
+</div>
+<div id="toast" class="toast"></div>
 
 <script>
-"use strict";
-
-/* STORAGE */
-
-const DB_KEY = "ASTRA_V4_ACCOUNTS";
-const SESSION_KEY = "ASTRA_V4_SESSION";
-const GUEST_KEY = "ASTRA_V4_GUEST";
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let currentController = null;
-let isGenerating = false;
-let thinkingInterval = null;
-let thinkingStep = 0;
-let selectedImage = null;
-let previewText = "";
-let toastTimeout;
-
-function readJSON(key,fallback){
-  try{
-    const value=localStorage.getItem(key);
-    return value?JSON.parse(value):fallback;
-  }catch{return fallback}
-}
-
-function getAccounts(){
-  const data=readJSON(DB_KEY,[]);
-  return Array.isArray(data)?data:[];
-}
-
-function saveAccounts(accounts){
-  localStorage.setItem(DB_KEY,JSON.stringify(accounts));
-}
-
-function saveCurrentUser(){
-  if(!currentUser)return;
-
-  if(currentUser.isGuest){
-    localStorage.setItem(GUEST_KEY,JSON.stringify(currentUser));
-    return;
-  }
-
-  const accounts=getAccounts();
-  const index=accounts.findIndex(user=>
-    user.username.toLowerCase()===currentUser.username.toLowerCase()
-  );
-
-  if(index!==-1){
-    accounts[index]=currentUser;
-    saveAccounts(accounts);
-  }
-}
-
-function createUserObject(username,keycode,isGuest=false){
-  return{
-    username,keycode,
-    apiKey:"",
-    model:DEFAULT_MODEL,
-    customAsk:"",
-    customMemory:"",
-    chats:[],
-    activeChatId:null,
-    createdAt:Date.now(),
-    isGuest
-  };
-}
-
-/* AUTH */
-
-function showRegister(){
-  $("loginForm").classList.add("hidden");
-  $("registerForm").classList.remove("hidden");
-}
-
-function showLogin(){
-  $("registerForm").classList.add("hidden");
-  $("loginForm").classList.remove("hidden");
-}
-
-function login(){
-  const username=$("loginUsername").value.trim();
-  const keycode=$("loginCode").value.trim();
-
-  if(!username||!keycode){
-    toast("Enter your username and key-code.");
-    return;
-  }
-
-  const account=getAccounts().find(user=>
-    user.username.toLowerCase()===username.toLowerCase()&&
-    user.keycode===keycode
-  );
-
-  if(!account){
-    toast("Incorrect username or key-code.");
-    return;
-  }
-
-  currentUser=account;
-  localStorage.setItem(SESSION_KEY,username);
-  openApplication();
-}
-
-function createAccount(){
-  const username=$("registerUsername").value.trim();
-  const keycode=$("registerCode").value.trim();
-
-  if(username.length<3){
-    toast("Username must be at least 3 characters.");
-    return;
-  }
-
-  if(keycode.length!==4){
-    toast("Key-code must be exactly 4 characters.");
-    return;
-  }
-
-  const accounts=getAccounts();
-
-  if(accounts.some(user=>
-    user.username.toLowerCase()===username.toLowerCase()
-  )){
-    toast("Username already exists.");
-    return;
-  }
-
-  currentUser=createUserObject(username,keycode);
-  accounts.push(currentUser);
-  saveAccounts(accounts);
-
-  localStorage.setItem(SESSION_KEY,username);
-  openApplication();
-  toast("Account created successfully.");
-}
-
-function joinGuest(){
-  let guest=readJSON(GUEST_KEY,null);
-
-  if(!guest||!guest.isGuest){
-    guest=createUserObject("Guest","",true);
-  }
-
-  currentUser=guest;
-  localStorage.setItem(GUEST_KEY,JSON.stringify(guest));
-  localStorage.setItem(SESSION_KEY,"__GUEST__");
-
-  openApplication();
-  toast("Joined as Guest.");
-}
-
-function logout(){
-  if(isGenerating)stopGeneration();
-  saveCurrentUser();
-
-  currentUser=null;
-  localStorage.removeItem(SESSION_KEY);
-
-  $("app").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  showLogin();
-}
-
-/* APPLICATION */
-
-function openApplication(){
-  $("authScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
-
-  $("userInfo").textContent=
-    currentUser.username+(currentUser.isGuest?" · Guest":"");
-
-  if(!Array.isArray(currentUser.chats))currentUser.chats=[];
-
-  renderChatList();
-
-  if(currentUser.activeChatId){
-    const chat=currentUser.chats.find(
-      item=>item.id===currentUser.activeChatId
-    );
-    if(chat){
-      renderChat(chat);
-      return;
-    }
-  }
-
-  if(currentUser.chats.length){
-    currentUser.activeChatId=currentUser.chats[0].id;
-    renderChat(currentUser.chats[0]);
-  }else{
-    showWelcome();
-  }
-}
-
-function showWelcome(){
-  $("messages").innerHTML=`
-    <div class="welcome" id="welcome">
-      <h1>Welcome to Astra AI ++</h1>
-      <p>What would you like to work on today?</p>
-    </div>`;
-}
-
-/* CHAT SYSTEM */
-
-function newChat(){
-  if(isGenerating)stopGeneration();
-
-  const chat={
-    id:crypto.randomUUID(),
-    title:"New Chat",
-    messages:[],
-    createdAt:Date.now(),
-    updatedAt:Date.now()
-  };
-
-  currentUser.chats.unshift(chat);
-  currentUser.activeChatId=chat.id;
-
-  saveCurrentUser();
-  renderChatList();
-  renderChat(chat);
-  $("sidebar").classList.remove("open");
-}
-
-function getActiveChat(){
-  if(!currentUser)return null;
-  return currentUser.chats.find(
-    chat=>chat.id===currentUser.activeChatId
-  )||null;
-}
-
-function openChat(id){
-  if(isGenerating)stopGeneration();
-
-  const chat=currentUser.chats.find(item=>item.id===id);
-  if(!chat)return;
-
-  currentUser.activeChatId=id;
-  saveCurrentUser();
-  renderChatList();
-  renderChat(chat);
-  $("sidebar").classList.remove("open");
-}
-
-function deleteChat(id){
-  const chat=currentUser.chats.find(item=>item.id===id);
-  if(!chat)return;
-  if(!confirm("Delete this chat?"))return;
-
-  currentUser.chats=currentUser.chats.filter(item=>item.id!==id);
-
-  if(currentUser.activeChatId===id){
-    currentUser.activeChatId=
-      currentUser.chats.length?currentUser.chats[0].id:null;
-  }
-
-  saveCurrentUser();
-  renderChatList();
-
-  const active=getActiveChat();
-  if(active)renderChat(active);
-  else showWelcome();
-}
-
-function renderChatList(){
-  const list=$("chatList");
-  list.innerHTML="";
-  if(!currentUser)return;
-
-  currentUser.chats
-    .slice()
-    .sort((a,b)=>b.updatedAt-a.updatedAt)
-    .forEach(chat=>{
-      const item=document.createElement("div");
-      item.className="chat-item"+
-        (chat.id===currentUser.activeChatId?" active":"");
-
-      const title=document.createElement("span");
-      title.className="chat-title";
-      title.textContent=chat.title||"New Chat";
-
-      const del=document.createElement("button");
-      del.className="delete-chat";
-      del.textContent="✕";
-      del.title="Delete chat";
-      del.addEventListener("click",event=>{
-        event.stopPropagation();
-        deleteChat(chat.id);
-      });
-
-      item.append(title,del);
-      item.addEventListener("click",()=>openChat(chat.id));
-      list.appendChild(item);
-    });
-}
-
-function renderChat(chat){
-  $("messages").innerHTML="";
-
-  if(!chat.messages.length){
-    showWelcome();
-    return;
-  }
-
-  chat.messages.forEach(message=>{
-    const image=message.imageData?{
-      dataUrl:message.imageData,
-      mimeType:message.mimeType
-    }:null;
-
-    appendMessage(
-      message.role,message.content,false,image
-    );
-  });
-
-  scrollBottom();
-}
-
-function addMessageToChat(role,content,image=null){
-  const chat=getActiveChat();
-  if(!chat)return;
-
-  const message={
-    role,
-    content,
-    createdAt:Date.now()
-  };
-
-  if(image){
-    message.imageData=image.dataUrl;
-    message.mimeType=image.mimeType;
-  }
-
-  chat.messages.push(message);
-  chat.updatedAt=Date.now();
-
-  if(chat.messages.length===1&&role==="user"){
-    chat.title=content.slice(0,35)||"Image Chat";
-  }
-
-  saveCurrentUser();
-  renderChatList();
-}
-
-/* MESSAGE DISPLAY */
-
-function escapeHTML(value){
-  return String(value)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-}
-
-function renderText(text){
-  let safe=escapeHTML(text);
-
-  safe=safe.replace(/`([^`\n]+)`/g,"<code>$1</code>");
-  safe=safe.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
-  safe=safe.replace(/\*(.*?)\*/g,"<em>$1</em>");
-  safe=safe.replace(/^### (.*)$/gm,"<h3>$1</h3>");
-  safe=safe.replace(/^## (.*)$/gm,"<h2>$1</h2>");
-  safe=safe.replace(/^# (.*)$/gm,"<h1>$1</h1>");
-  safe=safe.replace(/\n/g,"<br>");
-
-  return safe;
-}
-
-function renderMessageContent(container,content){
-  const pattern=/```([^\n`]*)\n([\s\S]*?)```/g;
-  let lastIndex=0;
-  let match;
-
-  while((match=pattern.exec(content))!==null){
-    const normalText=content.slice(lastIndex,match.index);
-
-    if(normalText.trim()){
-      const textNode=document.createElement("div");
-      textNode.innerHTML=renderText(normalText);
-      container.appendChild(textNode);
-    }
-
-    const language=match[1].trim()||"Code";
-    const code=match[2];
-
-    const card=document.createElement("div");
-    card.className="code-card";
-
-    const header=document.createElement("div");
-    header.className="code-card-header";
-
-    const lang=document.createElement("span");
-    lang.className="code-language";
-    lang.textContent=language;
-
-    const actions=document.createElement("div");
-    actions.className="code-actions";
-
-    const copy=document.createElement("button");
-    copy.textContent="Copy";
-    copy.addEventListener("click",()=>copyCode(code));
-
-    const preview=document.createElement("button");
-    preview.textContent="Full Preview";
-    preview.addEventListener("click",()=>openCodePreview(language,code));
-
-    actions.append(copy,preview);
-    header.append(lang,actions);
-
-    const scroll=document.createElement("div");
-    scroll.className="code-scroll";
-
-    const pre=document.createElement("pre");
-    const codeElement=document.createElement("code");
-    codeElement.textContent=code;
-
-    pre.appendChild(codeElement);
-    scroll.appendChild(pre);
-
-    card.append(header,scroll);
-    container.appendChild(card);
-
-    lastIndex=pattern.lastIndex;
-  }
-
-  const remaining=content.slice(lastIndex);
-
-  if(remaining.trim()){
-    const textNode=document.createElement("div");
-    textNode.innerHTML=renderText(remaining);
-    container.appendChild(textNode);
-  }
-}
-
-function appendMessage(role,content,save=true,image=null){
-  const welcome=$("welcome");
-  if(welcome)welcome.remove();
-
-  const message=document.createElement("div");
-  message.className="message";
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent=role==="user"?"You":"AI";
-
-  const body=document.createElement("div");
-  body.className="message-body";
-
-  const label=document.createElement("div");
-  label.className="message-role";
-  label.textContent=role==="user"?"You":"Astra AI ++";
-
-  const contentBox=document.createElement("div");
-  contentBox.className="message-content";
-
-  if(image){
-    const img=document.createElement("img");
-    img.className="message-image";
-    img.src=image.dataUrl;
-    img.alt="Uploaded image";
-    contentBox.appendChild(img);
-  }
-
-  renderMessageContent(contentBox,content);
-
-  body.append(label,contentBox);
-  message.append(avatar,body);
-  $("messages").appendChild(message);
-
-  if(save)addMessageToChat(role,content,image);
-
-  scrollBottom();
-}
-
-function scrollBottom(){
-  $("messages").scrollTop=$("messages").scrollHeight;
-}
-
-/* CODE ACTIONS */
-
-async function copyCode(code){
-  try{
-    await navigator.clipboard.writeText(code);
-    toast("Code copied.");
-  }catch{
-    toast("Copy failed. Select and copy manually.");
-  }
-}
-
-function openCodePreview(language,code){
-  previewText=code;
-  $("previewLanguage").textContent=language;
-  $("previewCode").textContent=code;
-  $("codePreview").classList.remove("hidden");
-}
-
-function closeCodePreview(){
-  $("codePreview").classList.add("hidden");
-  previewText="";
-}
-
-function copyPreviewCode(){
-  copyCode(previewText);
-}
-
-/* IMAGE SYSTEM */
-
-function selectImage(file){
-  if(!file)return;
-
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
-    toast("Only PNG, JPG and WEBP images are supported.");
-    return;
-  }
-
-  if(file.size>5*1024*1024){
-    toast("Image must be 5MB or smaller.");
-    return;
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=()=>{
-    selectedImage={
-      dataUrl:reader.result,
-      mimeType:file.type
-    };
-
-    const preview=$("imagePreview");
-    preview.innerHTML="";
-
-    const image=document.createElement("img");
-    image.src=selectedImage.dataUrl;
-
-    const name=document.createElement("span");
-    name.textContent=file.name;
-
-    const remove=document.createElement("button");
-    remove.textContent="Remove";
-    remove.addEventListener("click",clearSelectedImage);
-
-    preview.append(image,name,remove);
-    preview.classList.remove("hidden");
-  };
-
-  reader.onerror=()=>toast("Could not read this image.");
-  reader.readAsDataURL(file);
-}
-
-function clearSelectedImage(){
-  selectedImage=null;
-  $("imageInput").value="";
-  $("imagePreview").innerHTML="";
-  $("imagePreview").classList.add("hidden");
-}
-
-/* MODES */
-
-function getModeInstruction(mode){
-  const instructions={
-    "Ask AI":
-      "Answer helpfully, clearly and accurately.",
-
-    "Solve Questions":
-      "Help solve questions step by step. Explain the important steps.",
-
-    "Generate Code":
-      `You are an expert software engineer.
-Create complete, reliable and maintainable code.
-Before answering, carefully plan the architecture internally.
-Consider edge cases, errors, performance and security.
-Check that the code is consistent and that all referenced
-functions and variables are defined.
-Provide the complete implementation, not incomplete fragments.
-Explain installation and setup when needed.
-Do not claim that code was tested unless it actually was.
-Use clear code blocks and separate explanations from code.`,
-
-    "Lua Bug Checker":
-      "Inspect Lua and Roblox Lua code for bugs. Explain issues and provide corrected code.",
-
-    "Explain":
-      "Explain the topic in a simple, organized and understandable way.",
-
-    "Research":
-      "Research carefully. Distinguish confirmed facts from uncertainty and cite sources when available.",
-
-    "Code Fixer":
-      "Find and fix errors in supplied code. Preserve the user's intended behavior and provide the complete corrected code when requested.",
-
-    "Creative":
-      "Help with creative ideas, concepts, writing and design."
-  };
-
-  return instructions[mode]||instructions["Ask AI"];
-}
-
-function buildSystemInstruction(mode){
-  let instruction=`
-You are Astra AI ++.
-
-You are a helpful AI assistant.
-Be accurate and honest.
-Do not claim to have performed actions you did not perform.
-Do not reveal private internal reasoning.
-Explain answers clearly.
-${getModeInstruction(mode)}
-`;
-
-  if(currentUser.customAsk){
-    instruction+="\n\nCustom Ask:\n"+currentUser.customAsk;
-  }
-
-  if(currentUser.customMemory){
-    instruction+="\n\nCustom Memory:\n"+currentUser.customMemory;
-  }
-
-  return instruction;
-}
-
-/* THINKING INDICATOR */
-
-function startThinking(mode){
-  thinkingStep=0;
-
-  const phrases=mode==="Generate Code"
-    ?[
-      "Planning the code structure.",
-      "Checking requirements..",
-      "Considering edge cases...",
-      "Preparing a complete implementation...",
-      "Reviewing the solution..."
-    ]
-    :[
-      "Thinking.",
-      "Thinking..",
-      "Thinking...",
-      "Preparing your answer..."
-    ];
-
-  $("thinking").textContent=phrases[0];
-
-  thinkingInterval=setInterval(()=>{
-    thinkingStep=(thinkingStep+1)%phrases.length;
-    $("thinking").textContent=phrases[thinkingStep];
-  },1600);
-}
-
-function stopThinking(){
-  clearInterval(thinkingInterval);
-  thinkingInterval=null;
-  $("thinking").textContent="";
-}
-
-function setGenerating(value){
-  isGenerating=value;
-
-  const button=$("sendButton");
-
-  if(value){
-    button.textContent="Stop ■";
-    button.classList.add("stop");
-  }else{
-    button.textContent="Send ↑";
-    button.classList.remove("stop");
-  }
-}
-
-function stopGeneration(){
-  if(currentController){
-    currentController.abort();
-  }
-
-  currentController=null;
-  stopThinking();
-  setGenerating(false);
-}
-
-function waitWithAbort(ms,signal){
-  return new Promise((resolve,reject)=>{
-    if(signal.aborted){
-      reject(new DOMException("Aborted","AbortError"));
-      return;
-    }
-
-    const timer=setTimeout(()=>{
-      signal.removeEventListener("abort",onAbort);
-      resolve();
-    },ms);
-
-    function onAbort(){
-      clearTimeout(timer);
-      reject(new DOMException("Aborted","AbortError"));
-    }
-
-    signal.addEventListener("abort",onAbort,{once:true});
-  });
-}
-
-/* GEMINI API */
-
-async function callGemini(messages,mode,signal){
-  const apiKey=currentUser.apiKey.trim();
-
-  if(!apiKey)throw new Error("NO_API_KEY");
-
-  const model=currentUser.model.trim()||DEFAULT_MODEL;
-
-  const contents=messages.map(message=>{
-    const parts=[
-      {text:message.content||"Please analyze this image."}
-    ];
-
-    if(message.imageData){
-      parts.push({
-        inline_data:{
-          mime_type:message.mimeType,
-          data:message.imageData.split(",")[1]
-        }
-      });
-    }
-
-    return{
-      role:message.role==="assistant"?"model":"user",
-      parts
-    };
-  });
-
-  const body={
-    systemInstruction:{
-      parts:[{
-        text:buildSystemInstruction(mode)
-      }]
-    },
-    contents,
-    generationConfig:{
-      temperature:0.7,
-      maxOutputTokens:8192
-    }
-  };
-
-  if(mode==="Research"){
-    body.tools=[{google_search:{}}];
-  }
-
-  async function request(modelName){
-    const url=
-      "https://generativelanguage.googleapis.com/v1beta/models/"+
-      encodeURIComponent(modelName)+
-      ":generateContent?key="+encodeURIComponent(apiKey);
-
-    const response=await fetch(url,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(body),
-      signal
-    });
-
-    const data=await response.json();
-
-    return{response,data};
-  }
-
-  let result=await request(model);
-
-  if(
-    !result.response.ok&&
-    result.response.status===404&&
-    model!==DEFAULT_MODEL&&
-    /not found|not supported|unavailable/i.test(
-      result.data?.error?.message||""
-    )
-  ){
-    currentUser.model=DEFAULT_MODEL;
-    saveCurrentUser();
-    result=await request(DEFAULT_MODEL);
-  }
-
-  if(!result.response.ok){
-    throw new Error(
-      result.data?.error?.message||"Gemini API request failed."
-    );
-  }
-
-  const parts=result.data?.candidates?.[0]?.content?.parts||[];
-
-  const answer=parts
-    .filter(part=>typeof part.text==="string")
-    .map(part=>part.text)
-    .join("\n");
-
-  if(!answer.trim()){
-    throw new Error("The model returned an empty response.");
-  }
-
-  return answer;
-}
-
-/* SEND MESSAGE */
-
-async function sendMessage(){
-  if(isGenerating){
-    stopGeneration();
-    return;
-  }
-
-  const text=$("userInput").value.trim();
-
-  if(!text&&!selectedImage)return;
-
-  if(!currentUser.apiKey.trim()){
-    toast("Add your Gemini API Key in Settings first.");
-    openSettings();
-    return;
-  }
-
-  let chat=getActiveChat();
-
-  if(!chat){
-    newChat();
-    chat=getActiveChat();
-  }
-
-  const history=chat.messages.slice();
-
-  const image=selectedImage?{...selectedImage}:null;
-
-  const userMessage={
-    role:"user",
-    content:text||(image?"Please analyze this image.":"")
-  };
-
-  if(image){
-    userMessage.imageData=image.dataUrl;
-    userMessage.mimeType=image.mimeType;
-  }
-
-  appendMessage("user",userMessage.content,true,image);
-
-  $("userInput").value="";
-  clearSelectedImage();
-
-  const mode=$("modeSelect").value;
-
-  const requestMessages=[
-    ...history,
-    userMessage
-  ];
-
-  currentController=new AbortController();
-
-  const signal=currentController.signal;
-  const startTime=Date.now();
-
-  setGenerating(true);
-  startThinking(mode);
-
-  try{
-    const answer=await callGemini(
-      requestMessages,
-      mode,
-      signal
-    );
-
-    if(mode==="Generate Code"){
-      const elapsed=Date.now()-startTime;
-      const remaining=Math.max(0,45000-elapsed);
-
-      if(remaining>0){
-        $("thinking").textContent=
-          "Reviewing code and preparing your answer...";
-
-        await waitWithAbort(remaining,signal);
-      }
-    }
-
-    if(!currentController||signal.aborted)return;
-
-    appendMessage("assistant",answer);
-
-  }catch(error){
-    if(error.name==="AbortError"){
-      toast("Generation stopped.");
-    }else{
-      appendMessage("assistant","Error: "+error.message);
-    }
-  }finally{
-    currentController=null;
-    stopThinking();
-    setGenerating(false);
-  }
-}
-
-/* SETTINGS */
-
-function openSettings(){
-  $("apiKeyInput").value=currentUser.apiKey||"";
-  $("modelInput").value=currentUser.model||DEFAULT_MODEL;
-  $("customAskInput").value=currentUser.customAsk||"";
-  $("customMemoryInput").value=currentUser.customMemory||"";
-
-  $("settingsOverlay").classList.remove("hidden");
-}
-
-function closeSettings(){
-  $("settingsOverlay").classList.add("hidden");
-}
-
-function saveSettings(){
-  currentUser.apiKey=$("apiKeyInput").value.trim();
-  currentUser.model=$("modelInput").value.trim()||DEFAULT_MODEL;
-  currentUser.customAsk=$("customAskInput").value.trim();
-  currentUser.customMemory=$("customMemoryInput").value.trim();
-
-  saveCurrentUser();
-  closeSettings();
-  toast("Settings saved.");
-}
-
-/* UTILITIES */
+const DB_KEY="ASTRA_V4_ACCOUNTS";
+const SESSION_KEY="ASTRA_V4_SESSION";
+const GUEST_KEY="ASTRA_V4_GUEST";
+const DEFAULT_MODEL="gemini-3.5-flash-lite";
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let currentChatId=null;
+let selectedImage=null;
+let generating=false;
+let abortController=null;
+let currentPreviewText="";
 
 function toast(message){
-  const element=$("toast");
-  element.textContent=message;
-  element.classList.remove("hidden");
-
-  clearTimeout(toastTimeout);
-
-  toastTimeout=setTimeout(()=>{
-    element.classList.add("hidden");
-  },2600);
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.style.display="none",2800);
 }
-
-/* EVENTS */
-
-function bind(id,event,callback){
-  const element=$(id);
-  if(element)element.addEventListener(event,callback);
+function getDB(){
+ try{return JSON.parse(localStorage.getItem(DB_KEY)||"{}")}catch{return {}}
 }
-
-bind("loginButton","click",login);
-bind("registerButton","click",createAccount);
-bind("showRegisterButton","click",showRegister);
-bind("showLoginButton","click",showLogin);
-bind("guestButton","click",joinGuest);
-
-bind("newChatButton","click",newChat);
-bind("settingsButton","click",openSettings);
-bind("logoutButton","click",logout);
-
-bind("closeSettingsButton","click",closeSettings);
-bind("saveSettingsButton","click",saveSettings);
-
-bind("sendButton","click",sendMessage);
-
-bind("menuButton","click",()=>{
-  $("sidebar").classList.toggle("open");
-});
-
-bind("closeSidebarButton","click",()=>{
-  $("sidebar").classList.remove("open");
-});
-
-bind("closePreviewButton","click",closeCodePreview);
-bind("copyPreviewButton","click",copyPreviewCode);
-
-bind("attachImageButton","click",()=>{
-  $("imageInput").click();
-});
-
-bind("imageInput","change",event=>{
-  selectImage(event.target.files[0]);
-});
-
-bind("userInput","keydown",event=>{
-  if(event.key==="Enter"&&!event.shiftKey){
-    event.preventDefault();
-    sendMessage();
+function saveDB(db){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+function getUser(){
+ if(!currentUser)return null;
+ if(currentUser.guest){
+  try{return JSON.parse(localStorage.getItem(GUEST_KEY)||"null")}catch{return null}
+ }
+ return getDB()[currentUser.username]||null;
+}
+function saveUser(data){
+ try{
+  if(currentUser.guest)localStorage.setItem(GUEST_KEY,JSON.stringify(data));
+  else{
+   const db=getDB();db[currentUser.username]=data;saveDB(db);
   }
-});
-
-/* STARTUP */
-
-function initialize(){
-  const session=localStorage.getItem(SESSION_KEY);
-
-  if(!session)return;
-
-  if(session==="__GUEST__"){
-    const guest=readJSON(GUEST_KEY,null);
-
-    if(guest&&guest.isGuest){
-      currentUser=guest;
-      openApplication();
-    }else{
-      localStorage.removeItem(SESSION_KEY);
-    }
-
-    return;
+  return true;
+ }catch(e){toast("Storage is full. Image or chat could not be saved.");return false}
+}
+function makeUser(username,code,guest=false){
+ return {username,code,guest,settings:{apiKey:"",model:DEFAULT_MODEL,customAsk:"",customMemory:""},chats:[]};
+}
+function showAuth(register=false){
+ $("authScreen").classList.remove("hidden");
+ $("app").classList.add("hidden");
+ $("loginPanel").classList.toggle("hidden",register);
+ $("registerPanel").classList.toggle("hidden",!register);
+}
+function enterApp(user){
+ currentUser={username:user.username,guest:user.guest};
+ $("authScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ const data=getUser();
+ if(!data.chats)data.chats=[];
+ if(!data.settings)data.settings={apiKey:"",model:DEFAULT_MODEL,customAsk:"",customMemory:""};
+ if(!data.settings.model)data.settings.model=DEFAULT_MODEL;
+ saveUser(data);
+ if(data.chats.length){
+  currentChatId=data.chats[0].id;
+ }else createChat();
+ renderChatList();
+ renderChat();
+}
+$("showRegisterButton").onclick=()=>showAuth(true);
+$("showLoginButton").onclick=()=>showAuth(false);
+$("registerButton").onclick=()=>{
+ const username=$("registerUsername").value.trim();
+ const code=$("registerCode").value.trim();
+ if(!username||code.length!==4)return toast("Enter username and a 4-character code.");
+ const db=getDB();
+ if(db[username])return toast("Username already exists.");
+ db[username]=makeUser(username,code);
+ saveDB(db);enterApp(db[username]);
+};
+$("loginButton").onclick=()=>{
+ const username=$("loginUsername").value.trim();
+ const code=$("loginCode").value.trim();
+ const user=getDB()[username];
+ if(!user||user.code!==code)return toast("Incorrect username or code.");
+ enterApp(user);
+};
+$("guestButton").onclick=()=>{
+ let user;
+ try{user=JSON.parse(localStorage.getItem(GUEST_KEY)||"null")}catch{}
+ if(!user){user=makeUser("Guest",null,true);localStorage.setItem(GUEST_KEY,JSON.stringify(user))}
+ enterApp(user);
+};
+$("logoutButton").onclick=()=>{currentUser=null;currentChatId=null;showAuth(false)};
+function createChat(){
+ const data=getUser();if(!data)return;
+ const chat={id:Date.now().toString(),title:"New Chat",messages:[]};
+ data.chats.unshift(chat);saveUser(data);
+ currentChatId=chat.id;
+ renderChatList();renderChat();
+}
+$("newChatButton").onclick=createChat;
+function activeChat(){
+ const data=getUser();
+ return data?.chats.find(c=>c.id===currentChatId)||null;
+}
+function renderChatList(){
+ const data=getUser();const list=$("chatList");list.innerHTML="";
+ (data?.chats||[]).forEach(chat=>{
+  const item=document.createElement("div");
+  item.className="chat-item"+(chat.id===currentChatId?" active":"");
+  item.textContent=chat.title;
+  item.onclick=()=>{currentChatId=chat.id;renderChatList();renderChat();$("sidebar").classList.remove("open")};
+  list.appendChild(item);
+ });
+}
+function renderChat(){
+ const chat=activeChat();const area=$("messages");area.innerHTML="";
+ $("chatTitle").textContent=chat?.title||"New Chat";
+ if(!chat||!chat.messages.length){
+  const welcome=document.createElement("div");
+  welcome.className="welcome";
+  welcome.innerHTML="<h1>What can I help with?</h1><p>Ask, create, learn and build with Astra.</p>";
+  area.appendChild(welcome);return;
+ }
+ chat.messages.forEach(m=>appendMessage(m));
+ area.scrollTop=area.scrollHeight;
+}
+function appendMessage(message){
+ const wrap=document.createElement("div");
+ wrap.className="message "+(message.role==="user"?"user":"assistant");
+ const role=document.createElement("div");role.className="role";
+ role.textContent=message.role==="user"?"You":"Astra";
+ wrap.appendChild(role);
+ if(message.imageData){
+  const img=document.createElement("img");
+  img.className="message-image";
+  img.src=message.imageData;
+  img.alt="Attached image";
+  img.onclick=()=>openImage(message.imageData);
+  wrap.appendChild(img);
+ }
+ if(message.text){
+  renderFormattedText(wrap,message.text);
+ }
+ $("messages").appendChild(wrap);
+}
+function renderFormattedText(parent,text){
+ const parts=text.split(/```([\w-]*)\n?([\s\S]*?)```/g);
+ for(let i=0;i<parts.length;i+=3){
+  const normal=parts[i];
+  if(normal){
+   const div=document.createElement("div");div.className="message-text";div.textContent=normal;
+   parent.appendChild(div);
   }
+  if(parts[i+2]!==undefined){
+   const language=parts[i+1]||"Code";
+   const code=parts[i+2];
+   const card=document.createElement("div");card.className="code-card";
+   const head=document.createElement("div");head.className="code-head";
+   const name=document.createElement("span");name.textContent=language;
+   const actions=document.createElement("span");
+   const copy=document.createElement("button");copy.textContent="Copy";
+   copy.onclick=()=>{navigator.clipboard.writeText(code);toast("Copied")};
+   const preview=document.createElement("button");preview.textContent="Full Preview";
+   preview.onclick=()=>openCodePreview(language,code);
+   actions.append(copy,preview);head.append(name,actions);
+   const pre=document.createElement("pre");pre.textContent=code;
+   card.append(head,pre);parent.appendChild(card);
+  }
+ }
+}
+function openCodePreview(language,code){
+ currentPreviewText=code;
+ $("previewLanguage").textContent=language+" Preview";
+ $("previewCode").textContent=code;
+ $("previewOverlay").classList.remove("hidden");
+}
+$("closePreviewButton").onclick=()=>$("previewOverlay").classList.add("hidden");
+$("copyPreviewButton").onclick=()=>{navigator.clipboard.writeText(currentPreviewText);toast("Copied")};
+function openImage(src){
+ $("lightboxImage").src=src;
+ $("imageLightbox").classList.remove("hidden");
+}
+$("imageLightbox").onclick=()=>$("imageLightbox").classList.add("hidden");
 
-  const account=getAccounts().find(
-    user=>user.username===session
-  );
+function settings(){
+ const s=getUser().settings;
+ $("apiKeyInput").value=s.apiKey||"";
+ $("modelInput").value=s.model||DEFAULT_MODEL;
+ $("customAskInput").value=s.customAsk||"";
+ $("customMemoryInput").value=s.customMemory||"";
+ $("settingsOverlay").classList.remove("hidden");
+}
+$("settingsButton").onclick=settings;
+$("topSettingsButton").onclick=settings;
+$("closeSettingsButton").onclick=()=>$("settingsOverlay").classList.add("hidden");
+$("saveSettingsButton").onclick=()=>{
+ const data=getUser();
+ data.settings={apiKey:$("apiKeyInput").value.trim(),model:$("modelInput").value.trim()||DEFAULT_MODEL,customAsk:$("customAskInput").value,customMemory:$("customMemoryInput").value};
+ saveUser(data);$("settingsOverlay").classList.add("hidden");toast("Settings saved");
+};
 
-  if(account){
-    currentUser=account;
-    openApplication();
+$("menuButton").onclick=()=>$("sidebar").classList.toggle("open");
+
+function clearSelectedImage(){
+ selectedImage=null;
+ $("imageInput").value="";
+ $("imagePreview").innerHTML="";
+ $("imagePreview").classList.add("hidden");
+}
+async function compressImage(file){
+ const bitmap=await createImageBitmap(file);
+ let max=1200;
+ let scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+ let width=Math.round(bitmap.width*scale);
+ let height=Math.round(bitmap.height*scale);
+ const canvas=document.createElement("canvas");
+ const ctx=canvas.getContext("2d");
+ let quality=.75;
+ for(let attempt=0;attempt<4;attempt++){
+  canvas.width=width;canvas.height=height;
+  ctx.clearRect(0,0,width,height);
+  ctx.drawImage(bitmap,0,0,width,height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+  if(!blob)throw new Error("Image compression failed");
+  if(blob.size<=650*1024||attempt===3){
+   bitmap.close();
+   return await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(blob);
+   });
+  }
+  quality-=.12;
+  width=Math.round(width*.8);height=Math.round(height*.8);
+ }
+ bitmap.close();
+ throw new Error("Could not compress image");
+}
+$("attachImageButton").onclick=()=>$("imageInput").click();
+$("imageInput").onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith("image/"))return toast("Please choose an image.");
+ try{
+  toast("Preparing image...");
+  const dataUrl=await compressImage(file);
+  selectedImage={dataUrl,mimeType:"image/jpeg",fileName:file.name};
+  $("imagePreview").innerHTML="";
+  const img=document.createElement("img");img.src=dataUrl;
+  const label=document.createElement("span");label.textContent="Image attached";
+  const remove=document.createElement("button");remove.textContent="✕";remove.onclick=clearSelectedImage;
+  $("imagePreview").append(img,label,remove);
+  $("imagePreview").classList.remove("hidden");
+ }catch(err){console.error(err);toast("Could not load this image.");clearSelectedImage()}
+};
+function imageBase64(dataUrl){return dataUrl.split(",")[1]||""}
+function modeInstruction(mode){
+ const instructions={
+ "Ask AI":"Answer helpfully and accurately.",
+ "Solve Questions":"Solve the supplied question step by step and explain the result.",
+ "Generate Code":"Generate complete, usable code. Include all necessary parts.",
+ "Lua Bug Checker":"Inspect Roblox Lua code for bugs and explain fixes.",
+ "Explain":"Explain the topic clearly with examples.",
+ "Research":"Research the topic and distinguish verified facts from uncertainty.",
+ "Code Fixer":"Fix the supplied code while preserving its intended behavior.",
+ "Creative":"Provide original and creative ideas."
+ };
+ return instructions[mode]||instructions["Ask AI"];
+}
+function buildPrompt(mode,settings){
+ return `You are Astra AI ++.
+Mode: ${mode}
+Instructions: ${modeInstruction(mode)}
+Custom Ask: ${settings.customAsk||"None"}
+Custom Memory: ${settings.customMemory||"None"}
+Be clear and useful. When generating code, provide complete code in fenced code blocks.`;
+}
+async function callGemini(messages,settings,signal,mode){
+ const apiKey=settings.apiKey;
+ if(!apiKey)throw new Error("Add your Gemini API key in Settings.");
+ const model=(settings.model||DEFAULT_MODEL).trim();
+ const contents=messages.map(m=>{
+  const parts=[];
+  if(m.text)parts.push({text:m.text});
+  if(m.imageData){
+   parts.push({inline_data:{mime_type:m.mimeType||"image/jpeg",data:imageBase64(m.imageData)}});
+  }
+  return {role:m.role==="assistant"?"model":"user",parts};
+ });
+ const system=buildPrompt(mode,settings);
+ async function request(useModel){
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(useModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const response=await fetch(url,{
+   method:"POST",signal,
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    system_instruction:{parts:[{text:system}]},
+    contents,
+    generationConfig:{temperature:.7,maxOutputTokens:8192}
+   })
+  });
+  const data=await response.json();
+  if(!response.ok){
+   const message=data.error?.message||"Gemini request failed";
+   const err=new Error(message);err.status=response.status;throw err;
+  }
+  const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("");
+  if(!answer)throw new Error("Gemini returned an empty response.");
+  return answer;
+ }
+ try{return await request(model)}
+ catch(err){
+  if(err.status===404&&model!==DEFAULT_MODEL)return await request(DEFAULT_MODEL);
+  throw err;
+ }
+}
+function setGenerating(value){
+ generating=value;
+ $("thinking").style.display=value?"block":"none";
+ $("sendButton").textContent=value?"■":"↑";
+}
+async function sendMessage(){
+ if(generating){
+  abortController?.abort();return;
+ }
+ const text=$("userInput").value.trim();
+ if(!text&&!selectedImage)return;
+ const data=getUser();
+ const chat=activeChat();
+ if(!data||!chat)return;
+ const imageSnapshot=selectedImage?{...selectedImage}:null;
+ const userMessage={role:"user",text,imageData:imageSnapshot?.dataUrl||null,mimeType:imageSnapshot?.mimeType||null};
+ const history=chat.messages.map(m=>({role:m.role,text:m.text||"",imageData:m.imageData||null,mimeType:m.mimeType||null}));
+ chat.messages.push(userMessage);
+ if(chat.title==="New Chat")chat.title=(text||"Image").slice(0,35);
+ $("userInput").value="";
+ clearSelectedImage();
+ saveUser(data);
+ $("welcome")?.remove();
+ appendMessage(userMessage);
+ renderChatList();
+ $("messages").scrollTop=$("messages").scrollHeight;
+ const mode=$("modeSelect").value;
+ const settings=data.settings;
+ abortController=new AbortController();
+ setGenerating(true);
+ try{
+  const requestMessages=[...history,userMessage];
+  const resultPromise=callGemini(requestMessages,settings,abortController.signal,mode);
+  let answer;
+  if(mode==="Generate Code"){
+   const start=Date.now();
+   answer=await resultPromise;
+   const remaining=45000-(Date.now()-start);
+   if(remaining>0)await new Promise((resolve,reject)=>{
+    const timer=setTimeout(resolve,remaining);
+    abortController.signal.addEventListener("abort",()=>{clearTimeout(timer);reject(new DOMException("Aborted","AbortError"))},{once:true});
+   });
+  }else answer=await resultPromise;
+  if(abortController.signal.aborted)return;
+  chat.messages.push({role:"assistant",text:answer});
+  saveUser(data);
+  appendMessage({role:"assistant",text:answer});
+ }catch(err){
+  if(err.name==="AbortError"){
+   toast("Generation stopped.");
   }else{
-    localStorage.removeItem(SESSION_KEY);
+   console.error(err);
+   const errorText="Error: "+err.message;
+   chat.messages.push({role:"assistant",text:errorText});
+   saveUser(data);
+   appendMessage({role:"assistant",text:errorText});
   }
+ }finally{
+  setGenerating(false);
+  abortController=null;
+  $("messages").scrollTop=$("messages").scrollHeight;
+ }
 }
-
-initialize();
-
+$("sendButton").onclick=sendMessage;
+$("userInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
 </script>
 </body>
 </html>
